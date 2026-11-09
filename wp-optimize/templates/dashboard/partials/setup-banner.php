@@ -27,7 +27,8 @@ if (!defined('ABSPATH')) die('No direct access allowed');
 		</span>
 
 		<?php if (!empty($banner['cta_href'])) : ?>
-			<a class="<?php echo !empty($banner['is_start']) ? 'button button-setup' : 'wpo-dash-link'; ?>" href="<?php echo esc_url($banner['cta_href']); ?>">
+			<?php $cta_attributes = $banner['cta_attributes'] ?? array(); ?>
+			<a class="<?php echo esc_attr(!empty($banner['is_start']) ? 'button button-setup' : ($cta_attributes['class'] ?? 'wpo-dash-link')); ?>" href="<?php echo esc_url($banner['cta_href']); ?>" <?php echo !empty($cta_attributes['data-page']) ? 'data-page="' . esc_attr($cta_attributes['data-page']) . '"' : ''; ?> <?php echo !empty($cta_attributes['data-tab']) ? 'data-tab="' . esc_attr($cta_attributes['data-tab']) . '"' : ''; ?>>
 				<?php echo esc_html($banner['cta_label']); ?><span class="dashicons dashicons-arrow-right-alt"></span>
 			</a>
 		<?php endif; ?>

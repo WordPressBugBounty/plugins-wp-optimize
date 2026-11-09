@@ -31,19 +31,20 @@ class WP_Optimize_Notices extends Updraft_Notices_1_3 {
 	 * @return array returns an array of notices
 	 */
 	protected function populate_notices_content() {
-		
+
 		$parent_notice_content = parent::populate_notices_content();
 
-		// translators: %1$s are bold html tags to make some of the text bold, %2$s are closing tags
-		$sale_description = sprintf(__('Make your site even %1$s faster with Premium %2$s.', 'wp-optimize'), '<b>', '</b>') . ' ';
-		// translators: %1$s are bold html tags to make some of the text bold, %2$s are closing tags
-		$sale_description .= sprintf(__('Identify orphaned images, load pages faster and get %1$s premium support %2$s.', 'wp-optimize'), '<b>', '</b>') . ' ';
-		$sale_description .= __('Get advanced options, like the ability to optimize your site using WP-CLI.', 'wp-optimize') . ' ';
-		// translators: %1$s are bold html tags to make some of the text bold, %2$s are closing tags
-		$sale_description .= sprintf(__('Premium is %1$s compatible with WordPress multisite, WooCommerce and other add-ons %2$s, including multilingual and multi-currency WordPress plugins.', 'wp-optimize'), '<b>', '</b>');
-		$sale_description .= '<br>';
+		$bf_checkout_url = 'https://teamupdraft.com/black-friday-plugin-free-wpoz/?utm_source=wpoz-free-plugin&utm_medium=in-plugin&utm_campaign=black-friday&utm_content=wpoz-free-banner&code_variable=WPOBF26';
+		/* translators: 1: Discount percentage, 2: Coupon code. */
+		$bf_checkout_text = sprintf(__('Save %1$s by entering the following coupon code at checkout: %2$s', 'wp-optimize'), '40%', 'WPOBF26');
+		$bf_checkout_html = '<b><a href="' . $bf_checkout_url . '" target="_blank">' . $bf_checkout_text . '</a></b>';
 
-		$bf_checkout_html = '<b><a href="https://teamupdraft.com/plugin-black-friday/?utm_source=udp-plugin&utm_medium=referral&utm_campaign=bf25-udp-plugin-banner&utm_content=bf-sale&utm_creative_format=advert" target="_blank">'.__('Save 20% with code blackfridaysale2025', 'wp-optimize').'</a></b>';
+		$bf_premium_checkout_url = 'https://teamupdraft.com/black-friday-plugin-premium-wpoz/?utm_source=wpoz-premium-banner&utm_medium=in-plugin&utm_campaign=black-friday&utm_content=wpoz-premium-banner';
+		$bf_premium_checkout_html = '<b><a href="' . $bf_premium_checkout_url . '" target="_blank">' . __('Get my Black Friday discount', 'wp-optimize') . '</a></b>';
+		/* translators: 1: Discount percentage, 2: AIOS coupon code. */
+		$bf_premium_aios_code_text = sprintf(__('Save %1$s on AIOS Premium with coupon code: %2$s', 'wp-optimize'), '75%', 'WPOAIOSVIP26');
+		/* translators: 1: Discount percentage, 2: UpdraftPlus coupon code. */
+		$bf_premium_updraftplus_code_text = sprintf(__('Save %1$s on UpdraftPlus Premium with coupon code: %2$s', 'wp-optimize'), '40%', 'WPOUDPVIP26');
 
 		$child_notice_content = array(
 			'updraftplus' => array(
@@ -134,27 +135,39 @@ class WP_Optimize_Notices extends Updraft_Notices_1_3 {
 				'supported_positions' => $this->anywhere,
 			),
 
-			// The sale adverts content starts here
+			// Each seasonal notice must define a validity_function to specify its intended audience.
+			// The sale adverts content starts here.
 			'blackfriday' => array(
 				'prefix' => '',
-				'title' => __('20% off - Black Friday Sale', 'wp-optimize'),
-				// translators: %s is a link to pricing/check out page
-				'text' => $sale_description . '<br>' . sprintf(__('%s at checkout.', 'wp-optimize'), $bf_checkout_html) . ' <b>' . __('Hurry, offer ends 2 December.', 'wp-optimize') . '</b>',
-				'image' => 'notices/wpo_sale_icon.png',
-				'button_link' => 'https://teamupdraft.com/plugin-black-friday/?utm_source=udp-plugin&utm_medium=referral&utm_campaign=bf25-udp-plugin-banner&utm_content=bf-sale&utm_creative_format=advert',
+				'title' => __('Get 40% off your first year with WP-Optimize Premium', 'wp-optimize'),
+				'text' => __('This year we\'re going big for Black Friday.', 'wp-optimize') . ' ' . __('This is your only opportunity to try out Premium at 40% off.', 'wp-optimize') . '<b> ' . __('Hurry, offer ends on the 2nd Dec 2026.', 'wp-optimize') . '</b><br><br>' . $bf_checkout_html,
+				'image' => 'notices/wpo_sale_icon_2026.png',
+				'button_link' => $bf_checkout_url,
 				'button_meta' => 'no-button',
 				'dismiss_time' => 'dismiss_season',
-				// 'discount_code' => 'blackfridaysale2022',
-				'valid_from' => '2025-11-14 00:00:00',
-				'valid_to' => '2025-12-02 23:59:59',
+				'valid_from' => '2026-11-23 00:00:00 UTC',
+				'valid_to' => '2026-12-02 23:59:59 UTC',
 				'supported_positions' => $this->dashboard_top_or_report,
 				'validity_function' => 'is_wpo_premium_installed',
+			),
+			'blackfriday-premium' => array(
+				'prefix' => '',
+				'title' => __('This Black Friday Only', 'wp-optimize'),
+				'text' => __('We\'re not going to do this again soon: Up to 75% off our other essential WordPress tools.', 'wp-optimize') . ' <br><b>' . $bf_premium_aios_code_text . '<br>' . $bf_premium_updraftplus_code_text . '</b><br><br>' . $bf_premium_checkout_html,
+				'image' => 'notices/wpo_premium_sale_icon_2026.png',
+				'button_link' => $bf_premium_checkout_url,
+				'button_meta' => 'no-button',
+				'dismiss_time' => 'dismiss_season',
+				'valid_from' => '2026-11-23 00:00:00 UTC',
+				'valid_to' => '2026-12-02 23:59:59 UTC',
+				'supported_positions' => $this->dashboard_top_or_report,
+				'validity_function' => 'is_wpo_premium_only',
 			),
 		);
 
 		return array_merge($parent_notice_content, $child_notice_content);
 	}
-	
+
 	/**
 	 * Call this method to set up the notices
 	 */
@@ -162,6 +175,30 @@ class WP_Optimize_Notices extends Updraft_Notices_1_3 {
 		if ($this->initialized) return;
 		$this->initialized = true;
 		$this->notices_content = (defined('WP_OPTIMIZE_NOADS_B') && WP_OPTIMIZE_NOADS_B) ? array() : $this->populate_notices_content();
+	}
+
+	/**
+	 * Returns the end time of the active seasonal notice using a dismissal key.
+	 *
+	 * @param string $dismiss_key e.g. 'dismiss_season'
+	 * @return int
+	 */
+	public function get_season_dismiss_until($dismiss_key) {
+		$this->notices_init();
+		$time_now = defined('WPO_NOTICES_FORCE_TIME') ? WPO_NOTICES_FORCE_TIME : time();
+
+		foreach ($this->notices_content as $notice) {
+			if (empty($notice['valid_from']) || empty($notice['valid_to']) || empty($notice['dismiss_time'])) continue;
+			if ($dismiss_key !== $notice['dismiss_time']) continue;
+
+			$check = isset($notice['validity_function']) ? $notice['validity_function'] : '';
+			if ($check && !call_user_func(array($this, $check))) continue;
+
+			$valid_to = strtotime($notice['valid_to']);
+			if ($time_now >= strtotime($notice['valid_from']) && $time_now <= $valid_to) return $valid_to;
+		}
+
+		return 0;
 	}
 
 	/**
@@ -197,6 +234,15 @@ class WP_Optimize_Notices extends Updraft_Notices_1_3 {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Check whether the Premium Black Friday notice should be displayed.
+	 *
+	 * @return bool Whether WP-Optimize Premium is installed.
+	 */
+	protected function is_wpo_premium_only() {
+		return WP_Optimize::is_premium();
 	}
 
 	/**
@@ -285,15 +331,14 @@ class WP_Optimize_Notices extends Updraft_Notices_1_3 {
 	 */
 	protected function skip_seasonal_notices($notice_data) {
 		$time_now = defined('WPO_NOTICES_FORCE_TIME') ? WPO_NOTICES_FORCE_TIME : time();
-		// Do not show seasonal notices in Premium version.
-		if (false === WP_Optimize::is_premium()) {
-			$valid_from = strtotime($notice_data['valid_from']);
-			$valid_to = strtotime($notice_data['valid_to']);
-			$dismiss = $this->check_notice_dismissed($notice_data['dismiss_time']);
-			if (($time_now >= $valid_from && $time_now <= $valid_to) && !$dismiss) {
-				// return true so that we return this notice to be displayed
-				return true;
-			}
+		$valid_from = strtotime($notice_data['valid_from']);
+		$valid_to = strtotime($notice_data['valid_to']);
+		$until = (int) WP_Optimize()->get_options()->get_option($notice_data['dismiss_time'], 0);
+		// A dismissal only counts if it was stored for this campaign's end time.
+		$dismiss = ($until === $valid_to);
+		if (($time_now >= $valid_from && $time_now <= $valid_to) && !$dismiss) {
+			// return true so that we return this notice to be displayed
+			return true;
 		}
 
 		return false;

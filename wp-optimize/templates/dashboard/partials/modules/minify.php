@@ -39,7 +39,12 @@ $saved_human              = empty($minify['saved_human']) ? '' : $minify['saved_
 		<?php if ($active) : ?>
 			<div class="wpo-mod-big">
 				<?php echo esc_html(number_format_i18n($total_files)); ?>
-				<span><?php esc_html_e('files minified', 'wp-optimize'); ?></span>
+				<span>
+					<?php
+					/* translators: singular/plural label next to the minified files count */
+					echo esc_html(_n('file minified', 'files minified', $total_files, 'wp-optimize'));
+					?>
+				</span>
 			</div>
 		<?php else : ?>
 			<div class="wpo-mod-big"><?php esc_html_e('Not set up yet', 'wp-optimize'); ?></div>
@@ -129,7 +134,7 @@ $saved_human              = empty($minify['saved_human']) ? '' : $minify['saved_
 				endif;
 			?>
 		</span>
-		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_minify')); ?>" class="wpo-dash-link">
+		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_minify')); ?>" class="wpo-dash-link js--wpo-goto" data-page="wpo_minify" data-tab="status">
 			<?php esc_html_e('Manage minification', 'wp-optimize'); ?><span class="dashicons dashicons-arrow-right-alt"></span>
 		</a>
 	</div>

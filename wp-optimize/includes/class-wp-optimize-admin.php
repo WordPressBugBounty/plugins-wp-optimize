@@ -67,7 +67,7 @@ class WP_Optimize_Admin {
 				"js" => __('JavaScript', 'wp-optimize').'<span class="menu-pill disabled hidden">'.__('Disabled', 'wp-optimize').'</span>',
 				"css" => __('CSS', 'wp-optimize').'<span class="menu-pill disabled hidden">'.__('Disabled', 'wp-optimize').'</span>',
 				"font" => __('Fonts', 'wp-optimize'),
-				"analytics" => __('Google Analytics', 'wp-optimize').'<span class="menu-pill premium-only">Premium</span>',
+				"analytics" => __('Analytics', 'wp-optimize'),
 				"settings" => __('Settings', 'wp-optimize'),
 				"preload" => __('Preload', 'wp-optimize'),
 				"advanced" => __('Advanced', 'wp-optimize')
@@ -493,16 +493,48 @@ class WP_Optimize_Admin {
 	 * Cache tab
 	 */
 	public function output_cache_settings_tab() {
-		
-		$wpo_browser_cache = WP_Optimize()->get_browser_cache();
-		$wpo_browser_cache_enabled = $wpo_browser_cache->is_enabled();
-		$wpo_browser_cache->maybe_reset_error_message_output();
-		
 		WP_Optimize()->include_template('cache/browser-cache.php', false, array(
-			'wpo_browser_cache_enabled' => $wpo_browser_cache_enabled,
-			'is_cloudflare_handling_browser_cache' => $this->is_cloudflare_handling_browser_cache(),
-			'wpo_browser_cache_settings_added' => $wpo_browser_cache->is_browser_cache_section_exists(),
-			'class_name' => (true === $wpo_browser_cache_enabled ? 'wpo-enabled' : 'wpo-disabled'),
+			'browser_cache_control_panel' => $this->get_browser_cache_control_panel(true),
+			'info_link' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching',
+		));
+	}
+
+	/**
+	 * Get browser cache control panel content
+	 *
+	 * @param bool $use_cache - use cached values for content
+	 *
+	 * @return string
+	 */
+	public function get_browser_cache_control_panel($use_cache = false) {
+		$wpo_browser_cache = WP_Optimize()->get_browser_cache();
+		$wpo_browser_cache->maybe_reset_error_message_output();
+		$transient_key = 'wpo_browser_cache_control_panel';
+
+		$extract = array();
+
+		if ($use_cache) {
+			$extract = get_transient($transient_key);
+		}
+
+		if (empty($extract)) {
+			$wpo_browser_cache_enabled = $wpo_browser_cache->is_enabled();
+	
+			$is_cloudflare_handling_browser_cache = $this->is_cloudflare_handling_browser_cache();
+
+			$extract = array(
+				'wpo_browser_cache_enabled' => $wpo_browser_cache_enabled,
+				'is_cloudflare_handling_browser_cache' => is_wp_error($is_cloudflare_handling_browser_cache) ? false : $is_cloudflare_handling_browser_cache,
+				'wpo_browser_cache_settings_added' => $wpo_browser_cache->is_browser_cache_section_exists(),
+				'class_name' => (true === $wpo_browser_cache_enabled ? 'wpo-enabled' : 'wpo-disabled'),
+			);
+
+			if (!is_wp_error($is_cloudflare_handling_browser_cache)) {
+				set_transient($transient_key, $extract, HOUR_IN_SECONDS);
+			}
+		}
+
+		$extract = array_merge($extract, array(
 			'wpo_browser_cache_expire_days' => WP_Optimize()->get_options()->get_option('browser_cache_expire_days', '28'),
 			'wpo_browser_cache_expire_hours' => WP_Optimize()->get_options()->get_option('browser_cache_expire_hours', '0'),
 			'wpo_browser_cache_error_message' => WP_Optimize()->get_options()->get_option('browser_cache_error_message', ''),
@@ -510,6 +542,8 @@ class WP_Optimize_Admin {
 			'info_link' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching',
 			'faq_link' => 'https://www.digitalocean.com/community/tutorials/how-to-implement-browser-caching-with-nginx-s-header-module-on-ubuntu-16-04',
 		));
+
+		return WP_Optimize()->include_template('cache/browser-cache-control-panel.php', true, $extract);
 	}
 
 	/**
@@ -526,19 +560,20 @@ class WP_Optimize_Admin {
 	/**
 	 * Check if is the current site handled with Cloudflare.
 	 *
-	 * @return bool
+	 * @return bool Returns true if Cloudflare headers are detected, false if not.
 	 */
 	public function is_cloudflare_site($use_cache = false): bool {
 
 		if ($use_cache) {
 			$cached_value = get_transient('wpo_is_cloudflare_site');
-			if (false !== $cached_value) return $cached_value;
+			if (false !== $cached_value) return !empty($cached_value);
 		}
 
-		$response = wp_remote_get(home_url());
-		if (is_wp_error($response)) return false;
+		$headers = $this->get_homepage_headers();
 
-		$cloudflare_status = wp_remote_retrieve_header($response, 'cf-cache-status');
+		if (is_wp_error($headers)) return false;
+
+		$cloudflare_status = isset($headers['cf-cache-status']) ? $headers['cf-cache-status'] : '';
 
 		set_transient('wpo_is_cloudflare_site', $cloudflare_status, HOUR_IN_SECONDS);
 
@@ -548,21 +583,44 @@ class WP_Optimize_Admin {
 	/**
 	 * Check if browser cache rules is handled by Cloudflare.
 	 *
-	 * @return bool
+	 * @return bool|WP_Error Returns true if Cloudflare headers related to browser cache are detected, false if not, or WP_Error on request failure.
 	 */
-	private function is_cloudflare_handling_browser_cache(): bool {
-		$response = wp_remote_get(home_url());
-		if (is_wp_error($response)) return false;
+	private function is_cloudflare_handling_browser_cache() {
+		$headers = $this->get_homepage_headers();
+		
+		if (is_wp_error($headers)) return $headers;
 
-		$headers = wp_remote_retrieve_headers($response);
 		return isset($headers['cf-cache-status']) && (isset($headers['cache-control']) || isset($headers['expires']));
+	}
+
+	/**
+	 * Returns headers for the homepage.
+	 *
+	 * @return \WpOrg\Requests\Utility\CaseInsensitiveDictionary|array|WP_Error
+	 */
+	private function get_homepage_headers() {
+		static $headers = null;
+
+		if (is_null($headers)) {
+			$response = wp_remote_get(home_url());
+			if (is_wp_error($response)) return $response;
+			$headers = wp_remote_retrieve_headers($response);
+		}
+
+		return $headers;
 	}
 
 	/**
 	 * Include Cloudflare settings template.
 	 */
 	public function output_cloudflare_settings() {
-		if (WP_Optimize::is_premium() || !apply_filters('show_cloudflare_settings', $this->is_cloudflare_site())) return;
+
+		if (WP_Optimize::is_premium()) return;
+
+		$is_cloudflare_site = $this->is_cloudflare_site();
+		$show_settings = apply_filters('show_cloudflare_settings', $is_cloudflare_site);
+
+		if (true !== $show_settings) return;
 		
 		WP_Optimize()->include_template('cache/page-cache-cloudflare-placeholder.php');
 	}

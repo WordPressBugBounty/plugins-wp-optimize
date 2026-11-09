@@ -455,4 +455,18 @@ class WP_Optimize_Minify_Commands {
 		}
 		return false;
 	}
+
+	/**
+	 * Analytics tab: run one step of the Burst Statistics install flow (download, activate, configure).
+	 *
+	 * Nonce and capability are verified by the generic AJAX handler (WPO_Ajax); the
+	 * install/activate capabilities are checked again inside WPO_Analytics_Provider.
+	 *
+	 * @param array $data - The $_POST data, expects 'step'
+	 * @return array|WP_Error
+	 */
+	public function analytics_burst_step($data) {
+		$step = isset($data['step']) ? sanitize_key($data['step']) : '';
+		return WPO_Analytics_Provider::instance()->run_burst_step($step);
+	}
 }

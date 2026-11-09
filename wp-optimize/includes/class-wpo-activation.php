@@ -31,7 +31,7 @@ class WPO_Activation {
 		WP_Optimize()->get_webp_instance()->plugin_activate();
 
 		WP_Optimize_Page_Cache_Preloader::instance()->maybe_reschedule_preload_on_activation();
-
+		
 		self::init_batch_processing();
 		self::silence_activation_actions();
 	}

@@ -63,7 +63,7 @@ $last_cleaned_human = empty($database['last_cleaned_human']) ? '' : $database['l
 		<div class="wpo-feat-row wpo-backup-before-cleanup">
 			<span class="wpo-feat-name">
 				<span class="wpo-dot <?php echo ($backup_before && $updraftplus_active) ? 'wpo-dot-on' : 'wpo-dot-off'; ?>">●</span>
-				<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_database') . '&tab=wp_optimize_settings'); ?>" class="wpo-dash-link">
+				<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_database') . '&tab=wp_optimize_settings'); ?>" class="wpo-dash-link js--wpo-goto" data-page="wpo_database" data-tab="settings"> 
 					<?php esc_html_e('Backup before cleanup', 'wp-optimize'); ?>
 				</a>
 			</span>
@@ -129,7 +129,7 @@ $last_cleaned_human = empty($database['last_cleaned_human']) ? '' : $database['l
 				endif;
 			?>
 		</span>
-		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_database')); ?>" class="wpo-dash-link">
+		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_database')); ?>" class="wpo-dash-link js--wpo-goto" data-page="wpo_database" data-tab="optimize">
 			<?php esc_html_e('Manage database', 'wp-optimize'); ?><span class="dashicons dashicons-arrow-right-alt"></span>
 		</a>
 	</div>

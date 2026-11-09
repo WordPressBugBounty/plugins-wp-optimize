@@ -208,7 +208,7 @@ class WP_Optimization_transient extends WP_Optimization {
 						)
 					)	
 				WHERE
-				a.meta_id IN (".join(',', $this->data['ids']).")";
+				a.meta_id IN (".join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).")";
 
 				// run clean timeouts query.
 				$this->query($clean2_timeouts);
@@ -223,7 +223,7 @@ class WP_Optimization_transient extends WP_Optimization {
 				FROM
 					" . $this->wpdb->sitemeta . " a
 				WHERE
-					a.meta_id IN (".join(',', $this->data['ids']).")
+					a.meta_id IN (".join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).")
 				". ($this->remove_only_expired() ? " AND b.option_value < UNIX_TIMESTAMP()" : "");
 			} else {
 				$clean2 = "
@@ -288,7 +288,7 @@ class WP_Optimization_transient extends WP_Optimization {
 						)
 					)	
 				WHERE
-				a.option_id IN (".join(',', $this->data['ids']).")";
+				a.option_id IN (".join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).")";
 
 			// run clean timeouts query.
 			$this->query($clean_timeouts);
@@ -303,7 +303,7 @@ class WP_Optimization_transient extends WP_Optimization {
 				FROM
 					" . $this->wpdb->options . " a
 				WHERE
-					a.option_id IN (".join(',', $this->data['ids']).")
+					a.option_id IN (".join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).")
 				". ($this->remove_only_expired() ? " AND b.option_value < UNIX_TIMESTAMP()" : "");
 		} else {
 			// clean transients rows.

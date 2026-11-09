@@ -112,7 +112,7 @@ $country_caching    = $cache['country_caching']; // always false in free
 				endif;
 			?>
 		</span>
-		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_cache')); ?>" class="wpo-dash-link">
+		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_cache')); ?>" class="wpo-dash-link js--wpo-goto" data-page="wpo_cache" data-tab="cache">
 			<?php esc_html_e('Manage cache', 'wp-optimize'); ?><span class="dashicons dashicons-arrow-right-alt"></span>
 		</a>
 	</div>

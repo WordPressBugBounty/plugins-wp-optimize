@@ -50,6 +50,9 @@ class WP_Optimize_Updates {
 		'4.7.0' => array(
 			'update_470_update_browser_cache_htaccess_config',
 		),
+		'4.7.1' => array(
+			'update_471_migrate_cron_schedule_names',
+		),
 	);
 
 	/**
@@ -446,6 +449,28 @@ class WP_Optimize_Updates {
 					)
 				);
 			}
+		}
+	}
+
+	/**
+	 * Migrate cache/WebP cron events that were scheduled with core 'weekly'/'daily' recurrence names
+	 * to the plugin's own 'wpo_weekly'/'wpo_daily' schedules introduced in 4.7.1.
+	 * The next-run timestamp is preserved so existing schedules are not disrupted.
+	 */
+	private static function update_471_migrate_cron_schedule_names() {
+		if (self::is_new_install()) return;
+
+		$hooks = array(
+			'wpo_prune_cache_logs'               => array('old' => 'weekly', 'new' => 'wpo_weekly'),
+			'wpo_prune_webp_logs'                => array('old' => 'weekly', 'new' => 'wpo_weekly'),
+			'wpo_webp_convert_compressed_images' => array('old' => 'daily',  'new' => 'wpo_daily'),
+		);
+
+		foreach ($hooks as $hook => $schedules) {
+			if (wp_get_schedule($hook) !== $schedules['old']) continue;
+			$next = wp_next_scheduled($hook);
+			wp_clear_scheduled_hook($hook);
+			wp_schedule_event($next, $schedules['new'], $hook);
 		}
 	}
 

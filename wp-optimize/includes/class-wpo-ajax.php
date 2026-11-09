@@ -272,8 +272,12 @@ class WPO_Ajax {
 	private function handle_notice_dismissals() {
 		$options = WP_Optimize()->get_options();
 		// Some commands that are available via AJAX only.
-		if (in_array($this->subaction, array('dismiss_dash_notice_until', 'dismiss_season'))) {
-			$options->update_option($this->subaction, (time() + 366 * 86400));
+		if ('dismiss_season' === $this->subaction) {
+			// Seasonal notices only show between valid_from and valid_to, so dismiss until the campaign ends.
+			$season_end = WP_Optimize()->get_notices()->get_season_dismiss_until('dismiss_season');
+			if ($season_end) $options->update_option($this->subaction, $season_end);
+		} elseif ('dismiss_dash_notice_until' === $this->subaction) {
+			$options->update_option($this->subaction, time() + 366 * 86400);
 		} elseif (in_array($this->subaction, array('dismiss_page_notice_until', 'dismiss_notice'))) {
 			$options->update_option($this->subaction, (time() + 84 * 86400));
 		} elseif ('dismiss_review_notice' === $this->subaction) {
@@ -390,7 +394,8 @@ class WPO_Ajax {
 	private function maybe_fix_status_box_content() {
 		// clean status box content, it broke json sometimes.
 		// Git commit wp-optimize/-/commit/c05686b39959b863f4e168af3fa54421c4870470
-		if (isset($this->results['status_box_contents'])) {
+		// A WP_Error result cannot be read as an array; set_error_response_on_wp_error() converts it next.
+		if (is_array($this->results) && isset($this->results['status_box_contents'])) {
 			$this->results['status_box_contents'] = str_replace(array("\n", "\t"), '', $this->results['status_box_contents']);
 		}
 	}

@@ -5,13 +5,13 @@
 
 if (!defined('ABSPATH')) die('No direct access allowed');
 
-$active           = !empty($images['active']);
-$optimised_count  = number_format_i18n((int) ($images['optimised_count'] ?? 0));
-$saved_human      = empty($images['saved_human']) ? '0 B' : $images['saved_human'];
-$auto_optimize    = !empty($images['auto_optimize']);
-$webp_conversion  = !empty($images['webp_conversion']);
-$unused_count     = (int) ($images['unused_count'] ?? 0);
-$is_premium       = !empty($images['is_premium']);
+$active          = !empty($images['active']);
+$optimised_count = (int) ($images['optimised_count'] ?? 0);
+$saved_human     = empty($images['saved_human']) ? '0 B' : $images['saved_human'];
+$auto_optimize   = !empty($images['auto_optimize']);
+$webp_conversion = !empty($images['webp_conversion']);
+$unused_count    = (int) ($images['unused_count'] ?? 0);
+$is_premium      = !empty($images['is_premium']);
 ?>
 
 <div class="wpo-mod-card<?php echo !$active ? ' wpo-inactive-card' : ''; ?>">
@@ -33,8 +33,13 @@ $is_premium       = !empty($images['is_premium']);
 	<div>
 		<?php if ($active) : ?>
 			<div class="wpo-mod-big">
-				<?php echo esc_html($optimised_count); ?>
-				<span><?php esc_html_e('images compressed', 'wp-optimize'); ?></span>
+				<?php echo esc_html(number_format_i18n($optimised_count)); ?>
+				<span>
+					<?php
+					/* translators: singular/plural label next to the optimised images count */
+					echo esc_html(_n('image compressed', 'images compressed', $optimised_count, 'wp-optimize'));
+					?>
+				</span>
 			</div>
 		<?php else : ?>
 			<div class="wpo-mod-big"><?php esc_html_e('No images compressed yet', 'wp-optimize'); ?></div>
@@ -82,7 +87,7 @@ $is_premium       = !empty($images['is_premium']);
 				<?php else : ?>
 					<?php $unused_url = WP_Optimize()->get_options()->admin_page_url('wpo_images') . '&tab=wp_optimize_unused'; ?>
 					<span class="wpo-feat-val on">
-						<a href="<?php echo esc_url($unused_url); ?>" class="wpo-dash-link"><?php esc_html_e('Available', 'wp-optimize'); ?><span class="dashicons dashicons-arrow-right-alt"></span></a>
+						<a href="<?php echo esc_url($unused_url); ?>" class="wpo-dash-link js--wpo-goto" data-page="wpo_images" data-tab="unused"><?php esc_html_e('Available', 'wp-optimize'); ?><span class="dashicons dashicons-arrow-right-alt"></span></a>
 					</span>
 				<?php endif; ?>
 			<?php else : ?>
@@ -113,7 +118,7 @@ $is_premium       = !empty($images['is_premium']);
 				endif;
 			?>
 		</span>
-		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_images')); ?>" class="wpo-dash-link">
+		<a href="<?php echo esc_url(WP_Optimize()->get_options()->admin_page_url('wpo_images')); ?>" class="wpo-dash-link js--wpo-goto" data-page="wpo_images" data-tab="smush">
 			<?php esc_html_e('Manage media', 'wp-optimize'); ?><span class="dashicons dashicons-arrow-right-alt"></span>
 		</a>
 	</div>

@@ -156,7 +156,7 @@ class WP_Optimization_trash extends WP_Optimization {
 
 		// if posted ids in params, then remove only selected items. used by preview widget.
 		if (isset($this->data['ids'])) {
-			$clean .= ' AND `ID` in ('.join(',', $this->data['ids']).')';
+			$clean .= ' AND `ID` in ('.join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).')';
 		}
 
 		$clean .= ';';

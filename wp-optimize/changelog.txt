@@ -1,5 +1,27 @@
 == Changelog ==
 
+= 4.7.1 - 06/Nov/2026 =
+
+* FEATURE: Minify - Added Burst Statistics as an analytics option next to Google Analytics, installed from WordPress.org with one click
+* FIX: Added spacing between Minify cache action buttons to match the previous layout
+* FIX: Admin bar cache menu renders unstyled for non-admin roles with cache purge permissions on the frontend
+* FIX: Corrected the typo from "Aproximate time to finish" to "Approximate time to finish"
+* FIX: Duplicate logging destination issue
+* FIX: Fixed issues with the wpo_prune_cache_logs and wpo_page_cache_schedule_preload cron events
+* FIX: Gzip detection UI fixes 
+* FIX: Minify - Fixed issue with excluding CSS files from processing
+* FIX: Premium - Fixed the non-working "View Details" link
+* FIX: Preserve LCP settings during plugin deactivation
+* FIX: Prevented PHP warnings when scheduled optimizations are no longer available
+* FIX: Remove wpo_version option from the database when deleting the plugin
+* FIX: Resolved Dashboard Overview page link navigation issues
+* SECURITY: Fixed an SQL Injection vulnerability. Thanks to Duc Manh for disclosing this defect
+* TWEAK: Black Friday promotion notice
+* TWEAK: Correct singular and plural labels in Media and File Optimisation dashboard modules
+* TWEAK: Mobile view layout issue on Dashboard Overview page
+* TWEAK: Static browser cache enhancements
+* TWEAK: Tooltip initialization on Media Library and Edit Media pages, resolved tooltip jump and post-AJAX re-init, corrected smush popup close button layout
+
 = 4.7.0 - 16/Sep/2026 =
 
 * FEATURE: Dashboard overview showing a summary of all WP-Optimize modules (cache, images, minification, and database), including active status, savings, and quick links to manage each area

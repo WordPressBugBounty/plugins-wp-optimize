@@ -449,6 +449,22 @@ class WP_Optimize_Utils {
 	}
 
 	/**
+	 * Sanitize array elements to integers.
+	 *
+	 * Converts all array elements to non-negative integers using absint().
+	 * If the input is not an array or is empty, returns an array containing a single element with value 0.
+	 * This is particularly useful for sanitizing user input before using it in SQL queries.
+	 *
+	 * @param mixed $array The array to sanitize.
+	 * @return array Array with all elements converted to absolute integers.
+	 */
+	public static function array_to_int($array): array {
+		// Return zero if the input is not an array or is empty, to prevent SQL errors when using in queries.
+		if (!is_array($array) || empty($array)) return array(0);
+		return array_map('absint', $array);
+	}
+
+	/**
 	 * Check if the current user has permission to purge cache.
 	 *
 	 * @return bool

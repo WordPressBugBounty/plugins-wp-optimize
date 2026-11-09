@@ -216,8 +216,12 @@ class WP_Optimize_Commands {
 			$options = WP_Optimize()->get_options();
 
 			// Some commands that are available via AJAX only.
-			if (in_array($subaction, array('dismiss_dash_notice_until', 'dismiss_season'))) {
-				$options->update_option($subaction, (time() + 366 * 86400));
+			if ('dismiss_season' === $subaction) {
+				// Seasonal notices only show between valid_from and valid_to, so dismiss until the campaign ends.
+				$season_end = WP_Optimize()->get_notices()->get_season_dismiss_until('dismiss_season');
+				if ($season_end) $options->update_option($subaction, $season_end);
+			} elseif ('dismiss_dash_notice_until' === $subaction) {
+				$options->update_option($subaction, time() + 366 * 86400);
 			} elseif (in_array($subaction, array('dismiss_page_notice_until', 'dismiss_notice'))) {
 				$options->update_option($subaction, (time() + 84 * 86400));
 			} elseif ('dismiss_review_notice' === $subaction) {
@@ -994,6 +998,17 @@ class WP_Optimize_Commands {
 		return array(
 			'results_html' => $results_html,
 			'gzip_compression_control_panel' => $gzip_compression_control_panel,
+		);
+	}
+
+	/**
+	 * Get the browser cache control panel html
+	 *
+	 * @return array
+	 */
+	public function get_browser_cache_control_panel() {
+		return array(
+			'browser_cache_control_panel' => WP_Optimize_Admin::instance()->get_browser_cache_control_panel(),
 		);
 	}
 

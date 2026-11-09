@@ -192,16 +192,19 @@ class WP_Optimize_Minify_Functions {
 	 *
 	 * @param string $hurl
 	 * @param array  $ignore
+	 * @param bool   $no_query_string
 	 * @return boolean
 	 */
-	public static function in_arrayi($hurl, $ignore) {
+	public static function in_arrayi($hurl, $ignore, $no_query_string = true) {
 		$hurl = preg_replace('/^https?:\/\//i', '//', $hurl); // better compatibility
-		$hurl = strtok(urldecode(rawurldecode($hurl)), '?'); // no query string, decode entities
+		$hurl = urldecode(rawurldecode($hurl)); // decode entities
+		if ($no_query_string) $hurl = strtok($hurl, '?'); // no query string, decode entities
 		
 		if (!empty($hurl) && is_array($ignore)) {
 			foreach ($ignore as $i) {
 				$i = preg_replace('/^https?:\/\//i', '//', $i); // better compatibility
-				$i = strtok(urldecode(rawurldecode($i)), '?'); // no query string, decode entities
+				$i = urldecode(rawurldecode($i)); // decode entities
+				if ($no_query_string) $i = strtok($i, '?'); // no query string, decode entities
 				$i = trim(trim(trim(rtrim($i, '/')), '*')); // wildcard char removal
 				if (!empty($i) && false !== stripos($hurl, $i)) {
 					return true;

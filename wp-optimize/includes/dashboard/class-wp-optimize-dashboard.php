@@ -85,12 +85,37 @@ class WP_Optimize_Dashboard {
 			'database' => __('Set up database', 'wp-optimize'),
 		);
 
+		$cta_attributes_map = array(
+			'cache'    => array(
+				'class'     => 'wpo-dash-link js--wpo-goto',
+				'data-page' => 'wpo_cache',
+				'data-tab'  => 'cache',
+			),
+			'images'   => array(
+				'class'     => 'wpo-dash-link js--wpo-goto',
+				'data-page' => 'wpo_images',
+				'data-tab'  => 'smush',
+			),
+			'minify'   => array(
+				'class'     => 'wpo-dash-link js--wpo-goto',
+				'data-page' => 'wpo_minify',
+				'data-tab'  => 'status',
+			),
+			'database' => array(
+				'class'     => 'wpo-dash-link js--wpo-goto',
+				'data-page' => 'wpo_database',
+				'data-tab'  => 'optimize',
+			),
+		);
+
 		$eyebrow = sprintf(
 			/* translators: %1$d active, %2$d total */
 			__('%1$d OF %2$d MODULES ACTIVE', 'wp-optimize'),
 			$active_count,
 			$total_count
 		);
+
+		$cta_attributes = array();
 
 		if ($is_start) {
 			$eyebrow  = __('Get started', 'wp-optimize');
@@ -137,6 +162,7 @@ class WP_Optimize_Dashboard {
 			if (null !== $pending_key && isset($cta_page_map[$pending_key])) {
 				$cta_href  = WP_Optimize()->get_options()->admin_page_url($cta_page_map[$pending_key]);
 				$cta_label = $cta_label_map[$pending_key];
+				$cta_attributes = $cta_attributes_map[$pending_key] ?? array();
 			} else {
 				$cta_href  = '';
 				$cta_label = '';
@@ -150,14 +176,15 @@ class WP_Optimize_Dashboard {
 		$running_label = $running_days > 0 ? $running_label : __('Installed today', 'wp-optimize');
 
 		return array(
-			'is_start'      => $is_start,
-			'is_complete'   => $is_complete,
-			'eyebrow'       => $eyebrow,
-			'title'         => $title,
-			'subtitle'      => $subtitle,
-			'running_label' => $running_label,
-			'cta_href'      => $cta_href,
-			'cta_label'     => $cta_label,
+			'is_start'       => $is_start,
+			'is_complete'    => $is_complete,
+			'eyebrow'        => $eyebrow,
+			'title'          => $title,
+			'subtitle'       => $subtitle,
+			'running_label'  => $running_label,
+			'cta_href'       => $cta_href,
+			'cta_label'      => $cta_label,
+			'cta_attributes' => $cta_attributes,
 		);
 	}
 

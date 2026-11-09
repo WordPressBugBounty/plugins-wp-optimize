@@ -124,6 +124,7 @@ class WP_Optimize_Browser_Cache {
 	 * @return void
 	 */
 	public function enable() {
+		$this->delete_cached_browser_cache_control_panel();
 		list($expire_days, $expire_hours) = $this->get_expire_data();
 
 		$this->_htaccess->update_commented_section($this->prepare_browser_cache_section($expire_days, $expire_hours), $this->_htaccess_section_comment);
@@ -137,6 +138,7 @@ class WP_Optimize_Browser_Cache {
 	 * @return void
 	 */
 	public function disable() {
+		$this->delete_cached_browser_cache_control_panel();
 		$this->_htaccess->remove_commented_section($this->_htaccess_section_comment);
 		$this->_htaccess->write_file();
 		$this->_options->update_option('enable_browser_cache', false);
@@ -190,6 +192,7 @@ class WP_Optimize_Browser_Cache {
 
 		if ($enabled) {
 			$this->set_expire_values($expire_days, $expire_hours);
+			$this->delete_cached_browser_cache_control_panel();
 		}
 	}
 
@@ -288,6 +291,7 @@ class WP_Optimize_Browser_Cache {
 
 		// Store new expire values in the database
 		$this->set_expire_values($expire_days, $expire_hours);
+		$this->delete_cached_browser_cache_control_panel();
 
 		/**
 		 * If we don't need to do anything in .htaccess then return message.
@@ -554,5 +558,14 @@ class WP_Optimize_Browser_Cache {
 			'#Disable ETag',
 			'FileETag None',
 		);
+	}
+
+	/**
+	 * Delete cached browser cache control panel transient.
+	 *
+	 * @return void
+	 */
+	private function delete_cached_browser_cache_control_panel() {
+		delete_transient('wpo_browser_cache_control_panel');
 	}
 }

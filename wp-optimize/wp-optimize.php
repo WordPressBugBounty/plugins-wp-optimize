@@ -3,7 +3,7 @@
 Plugin Name: WP-Optimize - Clean, Compress, Cache
 Plugin URI: https://teamupdraft.com/wp-optimize
 Description: WP-Optimize makes your site fast and efficient. It cleans the database, compresses images and caches pages. Fast sites attract more traffic and users.
-Version: 4.7.0
+Version: 4.7.1
 Requires at least: 4.9
 Requires PHP: 7.2
 Update URI: https://wordpress.org/plugins/wp-optimize/
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) die('No direct access allowed');
 
 // Check to make sure if WP_Optimize is already call and returns.
 if (!class_exists('WP_Optimize')) :
-define('WPO_VERSION', '4.7.0');
+define('WPO_VERSION', '4.7.1');
 define('WPO_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('WPO_PLUGIN_MAIN_PATH', plugin_dir_path(__FILE__));
 define('WPO_PLUGIN_SLUG', plugin_basename(__FILE__));
@@ -607,7 +607,7 @@ class WP_Optimize {
 	 * @return void
 	 */
 	public function frontend_enqueue_scripts() {
-		if (!$this->current_user_can('manage_options') || !is_admin_bar_showing()) return;
+		if (!WP_Optimize_Utils::current_user_can_purge_cache() || !is_admin_bar_showing()) return;
 		$enqueue_version = $this->get_enqueue_version();
 		$min_or_not_internal = $this->get_min_or_not_internal_string();
 
@@ -1105,7 +1105,7 @@ class WP_Optimize {
 			// translators: 1: starting table count, 2: ending table count
 			'loading_tables_in_batches' => esc_html__('Loading tables %1$s to %2$s', 'wp-optimize'),
 			// translators: %s time to finish
-			'time_left' => esc_html__('Aproximate time to finish: %s', 'wp-optimize'),
+			'time_left' => esc_html__('Approximate time to finish: %s', 'wp-optimize'),
 			'done_reloading' => esc_html__('Done, reloading', 'wp-optimize'),
 			'show_information' => __('Show information', 'wp-optimize'),
 			'hide_information' => __('Hide information', 'wp-optimize'),

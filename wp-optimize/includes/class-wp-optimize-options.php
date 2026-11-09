@@ -273,7 +273,33 @@ class WP_Optimize_Options {
 		/** Save logging options */
 		$logger_type = $settings['wpo-logger-type'] ?? '';
 		$logger_options = $settings['wpo-logger-options'] ?? '';
-		
+
+		// Remove duplicate destinations that don't allow multiple instances
+		if (is_array($logger_type)) {
+			$loggers_classes_info = WP_Optimize()->get_loggers_classes_info();
+			$seen = array();
+			$keep_indices = array();
+			foreach ($logger_type as $index => $type) {
+				$allow_multiple = !empty($loggers_classes_info[$type]['allow_multiple']);
+				if ($allow_multiple || !isset($seen[$type])) {
+					$seen[$type] = true;
+					$keep_indices[] = $index;
+				}
+			}
+			$logger_type = array_values(array_intersect_key($logger_type, array_flip($keep_indices)));
+			if (is_array($logger_options)) {
+				$filtered_options = array();
+				foreach ($logger_options as $option_name => $option_values) {
+					if (is_array($option_values)) {
+						$filtered_options[$option_name] = array_values(array_intersect_key($option_values, array_flip($keep_indices)));
+					} else {
+						$filtered_options[$option_name] = $option_values;
+					}
+				}
+				$logger_options = $filtered_options;
+			}
+		}
+
 		$this->update_option('logging', $logger_type);
 		$this->update_option('logging-additional', $logger_options);
 
@@ -355,7 +381,7 @@ class WP_Optimize_Options {
 	}
 
 	/**
-	 * Get list of WP-Optimize settings database keys which are don't use default `wp-optimize-` prefix.
+	 * Get a list of WP-Optimize settings database keys that don't use the default `wp-optimize-` prefix.
 	 *
 	 * @return array
 	 */
@@ -364,6 +390,7 @@ class WP_Optimize_Options {
 			'wpo_cache_config',
 			'wpo_minify_config',
 			'wpo_update_version',
+			'wpo_version',
 		);
 	}
 

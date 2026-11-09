@@ -72,7 +72,29 @@ class WP_Optimize_Minify_Admin {
 		$min_or_not_internal = WP_Optimize()->get_min_or_not_internal_string();
 		if (preg_match('/wp\-optimize/i', $hook)) {
 			wp_enqueue_script('wp-optimize-min-js', WPO_PLUGIN_URL.'js/minify' . $min_or_not_internal . '.js', array('jquery', 'wp-optimize-admin-js'), $enqueue_version, true);
+			$this->enqueue_analytics_script($min_or_not_internal, $enqueue_version);
 		}
+	}
+
+	/**
+	 * Enqueue the script for the Analytics tab (provider choice and Burst install flow).
+	 * The tab state itself is rendered server-side; the JS reads the steps from the button and the step responses.
+	 *
+	 * @param string $min_or_not_internal - The .min-version-number suffix to use on internal assets
+	 * @param string $enqueue_version     - The enqueued version
+	 * @return void
+	 */
+	private function enqueue_analytics_script($min_or_not_internal, $enqueue_version) {
+		wp_enqueue_script('wp-optimize-analytics-js', WPO_PLUGIN_URL.'js/analytics' . $min_or_not_internal . '.js', array('jquery', 'wp-optimize-send-command', 'wp-optimize-min-js'), $enqueue_version, true);
+		wp_localize_script('wp-optimize-analytics-js', 'wpo_analytics', array(
+			'labels' => array(
+				'download' => __('Downloading Burst…', 'wp-optimize'),
+				'activate' => __('Activating…', 'wp-optimize'),
+				'configure' => __('Applying recommended settings…', 'wp-optimize'),
+				/* translators: 1: current step number, 2: total number of steps */
+				'step_of' => __('(Step %1$s of %2$s)', 'wp-optimize'),
+			),
+		));
 	}
 
 	/**
@@ -176,18 +198,11 @@ class WP_Optimize_Minify_Admin {
 	 * @return void
 	 */
 	public function output_analytics_settings() {
-		$config = wp_optimize_minify_config()->get();
-		$id = $config['tracking_id'] ?? '';
-		$method = $config['analytics_method'] ?? '';
-		$is_enabled = $config['enable_analytics'] ?? false;
-	
 		WP_Optimize()->include_template(
 			'minify/analytics-settings-tab.php',
 			false,
 			array(
-				'id' => $id,
-				'method'=> $method,
-				'is_enabled'=> $is_enabled
+				'state' => WPO_Analytics_Provider::instance()->get_state(),
 			)
 		);
 	}

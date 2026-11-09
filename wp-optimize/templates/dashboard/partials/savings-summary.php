@@ -31,8 +31,6 @@ $files_bar  = $has_savings ? ($files_bytes > 0 ? max(2, $files_pct) : 1) : 0;
 ?>
 
 <div class="wpo-card">
-	<div class="wpo-card-saving-bar">
-
 		<?php if ($has_savings) : ?>
 			<div class="wpo-big-num wpo-big-num--green"><?php echo wp_kses($total_human, array('span' => array('class' => true))); ?></div>
 			<p class="wpo-savings-sub">
@@ -93,6 +91,4 @@ $files_bar  = $has_savings ? ($files_bytes > 0 ? max(2, $files_pct) : 1) : 0;
 				?>
 			</div>
 		</div>
-
-	</div>
 </div>

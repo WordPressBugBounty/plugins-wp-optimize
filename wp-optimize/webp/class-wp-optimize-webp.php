@@ -562,10 +562,10 @@ class WP_Optimize_WebP {
 			wp_schedule_event(time(), 'wpo_daily', 'wpo_reset_webp_conversion_test_result');
 		}
 		if (!wp_next_scheduled('wpo_prune_webp_logs')) {
-			wp_schedule_event(time(), 'weekly', 'wpo_prune_webp_logs');
+			wp_schedule_event(time(), 'wpo_weekly', 'wpo_prune_webp_logs');
 		}
 		if (!wp_next_scheduled('wpo_webp_convert_compressed_images')) {
-			wp_schedule_event(strtotime('midnight'), 'daily', 'wpo_webp_convert_compressed_images');
+			wp_schedule_event(strtotime('midnight'), 'wpo_daily', 'wpo_webp_convert_compressed_images');
 		}
 	}
 

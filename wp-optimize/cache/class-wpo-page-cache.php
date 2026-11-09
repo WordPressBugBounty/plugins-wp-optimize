@@ -264,7 +264,7 @@ class WPO_Page_Cache {
 			wp_schedule_event(time() + (false === $page_cache_length ? 86400 : $page_cache_length), 'wpo_purge_old_cache', 'wpo_purge_old_cache');
 		}
 		if (!wp_next_scheduled('wpo_prune_cache_logs')) {
-			wp_schedule_event(time(), 'weekly', 'wpo_prune_cache_logs');
+			wp_schedule_event(time(), 'wpo_weekly', 'wpo_prune_cache_logs');
 		}
 	}
 
@@ -555,10 +555,11 @@ class WPO_Page_Cache {
 	/**
 	 * Disables page cache
 	 *
-	 * @param bool $keep_option_enabled - Whether to keep the option `enable_page_caching` enabled or not. This is useful when we want to disable the cache temporarily, e.g. when deactivating the plugin, but we want to keep the option enabled so that it can be re-enabled when the plugin is reactivated.
+	 * @param bool $keep_option_enabled     Whether to keep the option `enable_page_caching` enabled or not. This is useful when we want to disable the cache temporarily, e.g. when deactivating the plugin, but we want to keep the option enabled so that it can be re-enabled when the plugin is reactivated.
+	 * @param bool $trigger_disabled_action Whether to trigger the page cache disabled action.
 	 * @return bool|WP_Error - true on success or WP_Error on failure.
 	 */
-	public function disable($keep_option_enabled = false) {
+	public function disable($keep_option_enabled = false, $trigger_disabled_action = true) {
 		global $is_apache;
 
 		$ret = true;
@@ -608,7 +609,7 @@ class WPO_Page_Cache {
 			}
 		}
 
-		if (!is_wp_error($ret)) {
+		if (!is_wp_error($ret) && $trigger_disabled_action) {
 			do_action('wpo_page_cache_disabled');
 		}
 

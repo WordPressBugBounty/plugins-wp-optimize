@@ -82,7 +82,7 @@ class WP_Optimization_usermeta extends WP_Optimization {
 
 		// if posted ids in params, then remove only selected items. used by preview widget.
 		if (isset($this->data['ids'])) {
-			$clean .= ' AND um.umeta_id in ('.join(',', $this->data['ids']).')';
+			$clean .= ' AND um.umeta_id in ('.join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).')';
 		}
 
 		$clean .= ";";

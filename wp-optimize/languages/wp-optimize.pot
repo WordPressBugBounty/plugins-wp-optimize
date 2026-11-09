@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: Team Updraft <mail@example.com>\n"
 "Last-Translator: John Doe <mail@example.com>\n"
-"POT-Creation-Date: 2026-09-21 13:09+0000\n"
+"POT-Creation-Date: 2026-11-09 16:10+0000\n"
 "Report-Msgid-Bugs-To: http://example.com\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -33,7 +33,7 @@ msgstr ""
 msgid "Monthly"
 msgstr ""
 
-#: src/wp-optimize.php:58, src/includes/class-wp-optimize-commands.php:2403
+#: src/wp-optimize.php:58, src/includes/class-wp-optimize-commands.php:2418
 msgid "Select schedule"
 msgstr ""
 
@@ -81,7 +81,7 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: src/wp-optimize.php:1047, src/includes/class-updraft-smush-manager.php:833, src/includes/class-updraft-smush-manager.php:1206, src/templates/admin-metabox-smush.php:63, src/templates/cache/page-cache-preload.php:7, src/templates/database/optimizations-table.php:72, src/templates/database/optimizations-table.php:88, src/templates/database/optimizations-table.php:101, src/templates/database/tables-list-after.php:64, src/templates/images/smush-popup.php:35, src/templates/images/smush-popup.php:69, src/templates/minify/preload-tab.php:27, src/templates/settings/settings-logging.php:48, src/templates/settings/settings-logging.php:48
+#: src/wp-optimize.php:1047, src/includes/class-updraft-smush-manager.php:833, src/includes/class-updraft-smush-manager.php:1206, src/templates/admin-metabox-smush.php:63, src/templates/cache/page-cache-preload.php:7, src/templates/database/optimizations-table.php:72, src/templates/database/optimizations-table.php:88, src/templates/database/optimizations-table.php:101, src/templates/database/tables-list-after.php:64, src/templates/images/smush-popup.php:35, src/templates/images/smush-popup.php:71, src/templates/minify/preload-tab.php:27, src/templates/settings/settings-logging.php:48, src/templates/settings/settings-logging.php:48
 msgid "Cancel"
 msgstr ""
 
@@ -89,7 +89,7 @@ msgstr ""
 msgid "Cancelling..."
 msgstr ""
 
-#: src/wp-optimize.php:1049, src/templates/cache/browser-cache.php:51, src/templates/cache/gzip-compression-control-panel.php:60, src/templates/settings/settings-trackback-and-comments.php:15, src/templates/settings/settings-trackback-and-comments.php:46
+#: src/wp-optimize.php:1049, src/templates/cache/browser-cache-control-panel.php:50, src/templates/cache/gzip-compression-control-panel.php:60, src/templates/settings/settings-trackback-and-comments.php:15, src/templates/settings/settings-trackback-and-comments.php:46
 msgid "Enable"
 msgstr ""
 
@@ -132,7 +132,7 @@ msgstr ""
 msgid "Please use valid values."
 msgstr ""
 
-#: src/wp-optimize.php:1062, src/templates/cache/browser-cache.php:51
+#: src/wp-optimize.php:1062, src/templates/cache/browser-cache-control-panel.php:50
 msgid "Update"
 msgstr ""
 
@@ -275,7 +275,7 @@ msgstr ""
 
 #. translators: %s time to finish
 #: src/wp-optimize.php:1108
-msgid "Aproximate time to finish: %s"
+msgid "Approximate time to finish: %s"
 msgstr ""
 
 #: src/wp-optimize.php:1109
@@ -306,11 +306,11 @@ msgstr ""
 msgid "Scan tables"
 msgstr ""
 
-#: src/wp-optimize.php:1135, src/templates/admin-page-header.php:27, src/templates/settings/may-also-like.php:26, src/templates/dashboard/partials/modules/cache.php:88, src/templates/dashboard/partials/modules/images.php:89, src/templates/dashboard/partials/modules/minify.php:98, src/templates/dashboard/partials/modules/minify.php:112
+#: src/wp-optimize.php:1135, src/templates/admin-page-header.php:27, src/templates/minify/analytics-settings-tab.php:30, src/templates/settings/may-also-like.php:26, src/templates/dashboard/partials/modules/cache.php:88, src/templates/dashboard/partials/modules/images.php:94, src/templates/dashboard/partials/modules/minify.php:103, src/templates/dashboard/partials/modules/minify.php:117
 msgid "Premium"
 msgstr ""
 
-#: src/wp-optimize.php:1139, src/includes/class-wp-optimize-admin.php:48, src/includes/class-wp-optimize-admin.php:71, src/includes/class-wp-optimize-admin.php:80, src/includes/class-wp-optimize-admin.php:913, src/includes/class-wp-optimize-admin.php:914, src/templates/minify/status-tab.php:123, src/templates/minify/status-tab.php:145
+#: src/wp-optimize.php:1139, src/includes/class-wp-optimize-admin.php:48, src/includes/class-wp-optimize-admin.php:71, src/includes/class-wp-optimize-admin.php:80, src/includes/class-wp-optimize-admin.php:971, src/includes/class-wp-optimize-admin.php:972, src/templates/minify/status-tab.php:123, src/templates/minify/status-tab.php:145
 msgid "Settings"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgstr ""
 msgid "Optimize"
 msgstr ""
 
-#: src/wp-optimize.php:1145, src/includes/class-wp-optimize-admin.php:43, src/includes/class-wp-optimize-admin.php:854, src/includes/class-wp-optimize-admin.php:855
+#: src/wp-optimize.php:1145, src/includes/class-wp-optimize-admin.php:43, src/includes/class-wp-optimize-admin.php:912, src/includes/class-wp-optimize-admin.php:913
 msgid "Overview"
 msgstr ""
 
@@ -503,7 +503,7 @@ msgstr ""
 msgid "Error purging cache for this page"
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:527, src/cache/class-wpo-page-cache.php:1654
+#: src/cache/class-wpo-page-cache.php:527, src/cache/class-wpo-page-cache.php:1655
 msgid "Please check file and directory permissions on the file paths up to this point, and your PHP error log."
 msgstr ""
 
@@ -520,81 +520,81 @@ msgstr ""
 msgid "Copy and paste the following lines into the file:"
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:572
+#: src/cache/class-wpo-page-cache.php:573
 msgid "Could not turn off the WP_CACHE constant in wp-config.php"
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:582
+#: src/cache/class-wpo-page-cache.php:583
 msgid "The request to the filesystem to remove or empty advanced-cache.php failed"
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:588
+#: src/cache/class-wpo-page-cache.php:589
 msgid "The page caching could not be disabled: the WP_CACHE constant could not be removed from wp-config.php and the request to the filesystem to remove or empty advanced-cache.php failed."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:785
+#: src/cache/class-wpo-page-cache.php:786
 msgid "Please check your file permissions."
 msgstr ""
 
 #. translators: %s is a directory name
-#: src/cache/class-wpo-page-cache.php:789, src/cache/class-wpo-page-cache.php:794, src/cache/class-wpo-page-cache.php:800
+#: src/cache/class-wpo-page-cache.php:790, src/cache/class-wpo-page-cache.php:795, src/cache/class-wpo-page-cache.php:801
 msgid "The request to the filesystem failed: unable to create directory %s."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1000
+#: src/cache/class-wpo-page-cache.php:1001
 msgid "The file advanced-cache.php needs to be updated, but the automatic process failed."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1001
+#: src/cache/class-wpo-page-cache.php:1002
 msgid "Please try to disable and then re-enable the WP-Optimize cache manually."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1104
+#: src/cache/class-wpo-page-cache.php:1105
 msgid "Unable to write to or find wp-config.php; please check file/folder permissions."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1112
+#: src/cache/class-wpo-page-cache.php:1113
 msgid "Unable to write the file advanced-cache.php inside the wp-content folder; please check file/folder permissions"
 msgstr ""
 
 #. translators: %s is cache folder path
-#: src/cache/class-wpo-page-cache.php:1120
+#: src/cache/class-wpo-page-cache.php:1121
 msgid "Unable to write inside the cache files folder (%s); please check file/folder permissions (no cache files will be able to be created otherwise)"
 msgstr ""
 
 #. translators: %s is cache config folder path
-#: src/cache/class-wpo-page-cache.php:1134
+#: src/cache/class-wpo-page-cache.php:1135
 msgid "Unable to write inside the cache configuration folder (%s); please check file/folder permissions"
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1624, src/cache/class-wpo-page-cache.php:1645
+#: src/cache/class-wpo-page-cache.php:1625, src/cache/class-wpo-page-cache.php:1646
 msgid "WP-Optimize:"
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1624
+#: src/cache/class-wpo-page-cache.php:1625
 msgid "Please disable the feature \"Gzip compression\" in PageSpeed Ninja to prevent conflicts."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1645
+#: src/cache/class-wpo-page-cache.php:1646
 msgid "Please disable the feature \"Gzip compression\" in Far Future Expiration to prevent conflicts."
 msgstr ""
 
 #. translators: %s is advanced-cache.php file path
-#: src/cache/class-wpo-page-cache.php:1653
+#: src/cache/class-wpo-page-cache.php:1654
 msgid "The request to write the file %s failed."
 msgstr ""
 
-#: src/cache/class-wpo-page-cache.php:1673
+#: src/cache/class-wpo-page-cache.php:1674
 msgid "Every time after the cache has expired"
 msgstr ""
 
 #. translators: %d is the number of minutes
-#: src/cache/class-wpo-page-cache.php:1679
+#: src/cache/class-wpo-page-cache.php:1680
 msgid "%d minutes"
 msgstr ""
 
 #. translators: %s is the cache lifespan
-#: src/cache/class-wpo-page-cache.php:1685
+#: src/cache/class-wpo-page-cache.php:1686
 msgid "Same as cache lifespan: %s"
 msgstr ""
 
@@ -1011,7 +1011,7 @@ msgstr ""
 msgid "Compress"
 msgstr ""
 
-#: src/includes/class-updraft-smush-manager.php:834, src/templates/admin-metabox-smush.php:58, src/templates/modal.php:5, src/templates/cache/page-cache.php:11, src/templates/database/optimize-table.php:89, src/templates/images/smush-popup.php:52, src/templates/images/smush-popup.php:59, src/templates/images/smush-popup.php:64, src/templates/images/smush.php:4, src/templates/minify/status-tab.php:5
+#: src/includes/class-updraft-smush-manager.php:834, src/templates/admin-metabox-smush.php:58, src/templates/modal.php:5, src/templates/cache/page-cache.php:11, src/templates/database/optimize-table.php:89, src/templates/images/smush-popup.php:54, src/templates/images/smush-popup.php:61, src/templates/images/smush-popup.php:66, src/templates/images/smush.php:4, src/templates/minify/status-tab.php:5
 msgid "Close"
 msgstr ""
 
@@ -1134,7 +1134,7 @@ msgstr ""
 msgid "JavaScript"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:67, src/includes/class-wp-optimize-admin.php:68, src/includes/class-wp-optimize-commands.php:1952, src/includes/class-wp-optimize-commands.php:1961, src/includes/class-wp-optimize-commands.php:1968
+#: src/includes/class-wp-optimize-admin.php:67, src/includes/class-wp-optimize-admin.php:68, src/includes/class-wp-optimize-commands.php:1967, src/includes/class-wp-optimize-commands.php:1976, src/includes/class-wp-optimize-commands.php:1983
 msgid "Disabled"
 msgstr ""
 
@@ -1147,7 +1147,7 @@ msgid "Fonts"
 msgstr ""
 
 #: src/includes/class-wp-optimize-admin.php:70
-msgid "Google Analytics"
+msgid "Analytics"
 msgstr ""
 
 #: src/includes/class-wp-optimize-admin.php:73
@@ -1178,64 +1178,64 @@ msgstr ""
 msgid "Same as cache lifespan"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:630
+#: src/includes/class-wp-optimize-admin.php:688
 msgid "Your server takes care of table optimization"
 msgstr ""
 
 #. translators: %1$s is plugin name, %2$s is 5-star rating, %3$s is link to Trustpilot, %4$s is link to G2.
-#: src/includes/class-wp-optimize-admin.php:719
+#: src/includes/class-wp-optimize-admin.php:777
 msgid "Enjoyed %1$s? Please leave us a %2$s rating on %3$s or %4$s."
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:719
+#: src/includes/class-wp-optimize-admin.php:777
 msgid "We really appreciate your support!"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:802, src/includes/class-wp-optimize-admin.php:805, src/templates/cache/page-cache.php:56
+#: src/includes/class-wp-optimize-admin.php:860, src/includes/class-wp-optimize-admin.php:863, src/templates/cache/page-cache.php:56
 msgid "Purge cache"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:863, src/includes/class-wp-optimize-admin.php:864, src/includes/dashboard/class-wp-optimize-dashboard-database.php:52, src/templates/dashboard/partials/modules/database.php:27
+#: src/includes/class-wp-optimize-admin.php:921, src/includes/class-wp-optimize-admin.php:922, src/includes/dashboard/class-wp-optimize-dashboard-database.php:52, src/templates/dashboard/partials/modules/database.php:27
 msgid "Database"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:872, src/includes/class-wp-optimize-admin.php:873, src/includes/dashboard/class-wp-optimize-dashboard-images.php:34, src/templates/images/lazyload.php:29
+#: src/includes/class-wp-optimize-admin.php:930, src/includes/class-wp-optimize-admin.php:931, src/includes/dashboard/class-wp-optimize-dashboard-images.php:34, src/templates/images/lazyload.php:29
 msgid "Images"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:881, src/includes/class-wp-optimize-admin.php:882
+#: src/includes/class-wp-optimize-admin.php:939, src/includes/class-wp-optimize-admin.php:940
 msgid "Cache"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:890, src/includes/class-wp-optimize-admin.php:891
+#: src/includes/class-wp-optimize-admin.php:948, src/includes/class-wp-optimize-admin.php:949
 msgid "Minify"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:899, src/includes/class-wp-optimize-admin.php:900, src/includes/class-wp-optimize-performance.php:83, src/includes/class-wp-optimize-performance.php:149
+#: src/includes/class-wp-optimize-admin.php:957, src/includes/class-wp-optimize-admin.php:958, src/includes/class-wp-optimize-performance.php:83, src/includes/class-wp-optimize-performance.php:149
 msgid "Performance"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:922
+#: src/includes/class-wp-optimize-admin.php:980
 msgid "Support & FAQs"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:923
+#: src/includes/class-wp-optimize-admin.php:981
 msgid "Help"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:931, src/includes/class-wp-optimize-admin.php:932
+#: src/includes/class-wp-optimize-admin.php:989, src/includes/class-wp-optimize-admin.php:990
 msgid "Premium Upgrade"
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:972
+#: src/includes/class-wp-optimize-admin.php:1030
 msgid "You have no permissions to run optimizations."
 msgstr ""
 
-#: src/includes/class-wp-optimize-admin.php:981
+#: src/includes/class-wp-optimize-admin.php:1039
 msgid "You have no permissions to manage WP-Optimize settings."
 msgstr ""
 
-#: src/includes/class-wp-optimize-browser-cache.php:69, src/includes/class-wp-optimize-browser-cache.php:328
+#: src/includes/class-wp-optimize-browser-cache.php:69, src/includes/class-wp-optimize-browser-cache.php:332
 msgid "We successfully updated your .htaccess file."
 msgstr ""
 
@@ -1243,20 +1243,20 @@ msgstr ""
 msgid "But it seems one of Apache modules - mod_expires or mod_headers is not active."
 msgstr ""
 
-#: src/includes/class-wp-optimize-browser-cache.php:300
+#: src/includes/class-wp-optimize-browser-cache.php:304
 msgid "Browser static caching settings already exists in the .htaccess file"
 msgstr ""
 
 #. translators: %s is a file name
-#: src/includes/class-wp-optimize-browser-cache.php:338, src/includes/class-wp-optimize-browser-cache.php:335
+#: src/includes/class-wp-optimize-browser-cache.php:342, src/includes/class-wp-optimize-browser-cache.php:339
 msgid "We can't update your %s file."
 msgstr ""
 
-#: src/includes/class-wp-optimize-browser-cache.php:338, src/includes/class-wp-optimize-gzip-compression.php:268
+#: src/includes/class-wp-optimize-browser-cache.php:342, src/includes/class-wp-optimize-gzip-compression.php:268
 msgid "Please try to remove following lines manually:"
 msgstr ""
 
-#: src/includes/class-wp-optimize-browser-cache.php:335, src/includes/class-wp-optimize-gzip-compression.php:271
+#: src/includes/class-wp-optimize-browser-cache.php:339, src/includes/class-wp-optimize-gzip-compression.php:271
 msgid "Please try to add following lines manually:"
 msgstr ""
 
@@ -1268,48 +1268,48 @@ msgstr ""
 msgid "WP-Optimize optimizations are currently bypassed via a custom URL parameter defined by WPO_DISABLE_MODE_URL_PARAM"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:593, src/templates/database/settings.php:20, src/templates/minify/advanced-tab.php:341, src/templates/minify/css-settings-tab.php:218, src/templates/minify/font-settings-tab.php:196, src/templates/minify/js-settings-tab.php:270, src/templates/minify/settings-tab.php:125, src/templates/settings/settings.php:46
+#: src/includes/class-wp-optimize-commands.php:597, src/templates/database/settings.php:20, src/templates/minify/advanced-tab.php:341, src/templates/minify/css-settings-tab.php:218, src/templates/minify/font-settings-tab.php:196, src/templates/minify/js-settings-tab.php:270, src/templates/minify/settings-tab.php:125, src/templates/settings/settings.php:46
 msgid "Save settings"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:723, src/includes/class-wp-optimize-commands.php:775, src/includes/class-wp-optimize-commands.php:817
+#: src/includes/class-wp-optimize-commands.php:727, src/includes/class-wp-optimize-commands.php:779, src/includes/class-wp-optimize-commands.php:821
 msgid "No optimization was indicated."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:982
+#: src/includes/class-wp-optimize-commands.php:986
 msgid "We could not determine if Gzip compression is enabled."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1009, src/includes/class-wp-optimize-commands.php:1016
+#: src/includes/class-wp-optimize-commands.php:1024, src/includes/class-wp-optimize-commands.php:1031
 msgid "Please upload a valid settings file."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1070
+#: src/includes/class-wp-optimize-commands.php:1085
 msgid "The settings were imported successfully."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1136
+#: src/includes/class-wp-optimize-commands.php:1151
 msgid "No such command found"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1142
+#: src/includes/class-wp-optimize-commands.php:1157
 msgid "No tweak provided"
 msgstr ""
 
 #. translators: %s is an action/command
-#: src/includes/class-wp-optimize-commands.php:1162
+#: src/includes/class-wp-optimize-commands.php:1177
 msgid "The command %s failed"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1360
+#: src/includes/class-wp-optimize-commands.php:1375
 msgid "No 404 logs found."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1369
+#: src/includes/class-wp-optimize-commands.php:1384
 msgid "An error occurred while deleting the 404 logs."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1367
+#: src/includes/class-wp-optimize-commands.php:1382
 msgid "%s entry deleted from the 404 error log."
 msgid_plural "%s entries deleted from the 404 error log."
 msgstr[0] ""
@@ -1317,244 +1317,244 @@ msgstr[1] ""
 
 #. translators: %s is the number of table(s).
 #. translators: %s is the number of tables
-#: src/includes/class-wp-optimize-commands.php:1486, src/templates/database/tables-body.php:87
+#: src/includes/class-wp-optimize-commands.php:1501, src/templates/database/tables-body.php:87
 msgid "%s Table"
 msgid_plural "%s Tables"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/includes/class-wp-optimize-commands.php:1490
+#: src/includes/class-wp-optimize-commands.php:1505
 msgid "Database Name"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1491
+#: src/includes/class-wp-optimize-commands.php:1506
 msgid "Refresh Data"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1492
+#: src/includes/class-wp-optimize-commands.php:1507
 msgid "Refreshing..."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1493, src/templates/database/tables-body.php:14, src/templates/database/tables.php:39
+#: src/includes/class-wp-optimize-commands.php:1508, src/templates/database/tables-body.php:14, src/templates/database/tables.php:39
 msgid "No."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1494, src/templates/database/tables-body.php:15, src/templates/database/tables.php:40
+#: src/includes/class-wp-optimize-commands.php:1509, src/templates/database/tables-body.php:15, src/templates/database/tables.php:40
 msgid "Table"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1495, src/templates/database/tables-body.php:56, src/templates/database/tables.php:41
+#: src/includes/class-wp-optimize-commands.php:1510, src/templates/database/tables-body.php:56, src/templates/database/tables.php:41
 msgid "Records"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1496, src/templates/database/tables-body.php:57, src/templates/database/tables.php:42
+#: src/includes/class-wp-optimize-commands.php:1511, src/templates/database/tables-body.php:57, src/templates/database/tables.php:42
 msgid "Data Size"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1497, src/templates/database/tables-body.php:58, src/templates/database/tables.php:43
+#: src/includes/class-wp-optimize-commands.php:1512, src/templates/database/tables-body.php:58, src/templates/database/tables.php:43
 msgid "Index Size"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1498, src/templates/database/tables-body.php:67, src/templates/database/tables-body.php:61, src/templates/database/tables.php:44
+#: src/includes/class-wp-optimize-commands.php:1513, src/templates/database/tables-body.php:67, src/templates/database/tables-body.php:61, src/templates/database/tables.php:44
 msgid "Type"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1499, src/templates/database/tables-body.php:68, src/templates/database/tables-body.php:62, src/templates/database/tables.php:45
+#: src/includes/class-wp-optimize-commands.php:1514, src/templates/database/tables-body.php:68, src/templates/database/tables-body.php:62, src/templates/database/tables.php:45
 msgid "Overhead"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1500
+#: src/includes/class-wp-optimize-commands.php:1515
 msgid "Total"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1501
+#: src/includes/class-wp-optimize-commands.php:1516
 msgid "Search tables"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1502
+#: src/includes/class-wp-optimize-commands.php:1517
 msgid "Total size of database"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1714
+#: src/includes/class-wp-optimize-commands.php:1729
 msgid "Optimize selected"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1715
+#: src/includes/class-wp-optimize-commands.php:1730
 msgid "Optimize all"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1718
+#: src/includes/class-wp-optimize-commands.php:1733
 msgid "Take backup before optimize"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1736
+#: src/includes/class-wp-optimize-commands.php:1751
 msgid "Scheduled optimization is currently disabled."
 msgstr ""
 
 #. translators: %s is the last schedule optimization run date.
-#: src/includes/class-wp-optimize-commands.php:1749, src/templates/database/status-box-contents.php:14
+#: src/includes/class-wp-optimize-commands.php:1764, src/templates/database/status-box-contents.php:14
 msgid "Last scheduled optimization was at %s"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1741
+#: src/includes/class-wp-optimize-commands.php:1756
 msgid "There was no scheduled optimization."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1755
+#: src/includes/class-wp-optimize-commands.php:1770
 msgid "Schedule Optimization"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1762
+#: src/includes/class-wp-optimize-commands.php:1777
 msgid "Schedule Cleaning"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1763
+#: src/includes/class-wp-optimize-commands.php:1778
 msgid "Scheduled cleaning is currently disabled."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1763
+#: src/includes/class-wp-optimize-commands.php:1778
 msgid "Scheduled cleaning is enabled."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1769
+#: src/includes/class-wp-optimize-commands.php:1784
 msgid "Data Retention"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1770
+#: src/includes/class-wp-optimize-commands.php:1785
 msgid "The system is not keeping recent data or any revisions."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1770
+#: src/includes/class-wp-optimize-commands.php:1785
 msgid "Data retention enabled."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1870
+#: src/includes/class-wp-optimize-commands.php:1885
 msgid "Performance Overview"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1871
+#: src/includes/class-wp-optimize-commands.php:1886
 msgid "Table Info"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1872, src/includes/class-wp-optimize-commands.php:1883
+#: src/includes/class-wp-optimize-commands.php:1887, src/includes/class-wp-optimize-commands.php:1898
 msgid "Performance Settings"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1884
+#: src/includes/class-wp-optimize-commands.php:1899
 msgid "Changes saved automatically"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1885
+#: src/includes/class-wp-optimize-commands.php:1900
 msgid "Changes not saved - please fill all the fields"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1900
+#: src/includes/class-wp-optimize-commands.php:1915
 msgid "WP-Optimize premium"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1902, src/templates/settings/may-also-like.php:92, src/templates/settings/may-also-like.php:93
+#: src/includes/class-wp-optimize-commands.php:1917, src/templates/settings/may-also-like.php:92, src/templates/settings/may-also-like.php:93
 msgid "Optimize individual tables"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1903, src/templates/settings/may-also-like.php:119
+#: src/includes/class-wp-optimize-commands.php:1918, src/templates/settings/may-also-like.php:119
 msgid "Sophisticated scheduling"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1904, src/includes/class-wp-optimize-commands.php:1951, src/includes/class-wpo-onboarding.php:558
+#: src/includes/class-wp-optimize-commands.php:1919, src/includes/class-wp-optimize-commands.php:1966, src/includes/class-wpo-onboarding.php:558
 msgid "Lazy loading"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1905
+#: src/includes/class-wp-optimize-commands.php:1920
 msgid "Optimization preview"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1906, src/templates/settings/may-also-like.php:222, src/templates/settings/may-also-like.php:223
+#: src/includes/class-wp-optimize-commands.php:1921, src/templates/settings/may-also-like.php:222, src/templates/settings/may-also-like.php:223
 msgid "More caching options"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1907, src/templates/settings/may-also-like.php:105, src/templates/settings/may-also-like.php:106
+#: src/includes/class-wp-optimize-commands.php:1922, src/templates/settings/may-also-like.php:105, src/templates/settings/may-also-like.php:106
 msgid "Remove unwanted images"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1908
+#: src/includes/class-wp-optimize-commands.php:1923
 msgid "Multi language & currency support"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1911
+#: src/includes/class-wp-optimize-commands.php:1926
 msgid "Upgrade Now"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1952, src/includes/class-wp-optimize-commands.php:1961, src/includes/class-wp-optimize-commands.php:1968
+#: src/includes/class-wp-optimize-commands.php:1967, src/includes/class-wp-optimize-commands.php:1976, src/includes/class-wp-optimize-commands.php:1983
 msgid "Enabled"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1960, src/templates/cache/page-cache.php:5, src/templates/dashboard/partials/modules/cache.php:54
+#: src/includes/class-wp-optimize-commands.php:1975, src/templates/cache/page-cache.php:5, src/templates/dashboard/partials/modules/cache.php:54
 msgid "Page caching"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1967
+#: src/includes/class-wp-optimize-commands.php:1982
 msgid "Scheduled clean-up"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:1974
+#: src/includes/class-wp-optimize-commands.php:1989
 msgid "Next scheduled date"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2120, src/templates/settings/settings-logging.php:78, src/templates/dashboard/partials/modules/cache.php:27, src/templates/dashboard/partials/modules/cache.php:74, src/templates/dashboard/partials/modules/cache.php:85, src/templates/dashboard/partials/modules/database.php:35, src/templates/dashboard/partials/modules/database.php:73, src/templates/dashboard/partials/modules/database.php:111, src/templates/dashboard/partials/modules/images.php:26, src/templates/dashboard/partials/modules/images.php:55, src/templates/dashboard/partials/modules/images.php:65, src/templates/dashboard/partials/modules/minify.php:31, src/templates/dashboard/partials/modules/minify.php:95, src/templates/dashboard/partials/modules/minify.php:109
+#: src/includes/class-wp-optimize-commands.php:2135, src/templates/settings/settings-logging.php:78, src/templates/dashboard/partials/modules/cache.php:27, src/templates/dashboard/partials/modules/cache.php:74, src/templates/dashboard/partials/modules/cache.php:85, src/templates/dashboard/partials/modules/database.php:35, src/templates/dashboard/partials/modules/database.php:73, src/templates/dashboard/partials/modules/database.php:111, src/templates/dashboard/partials/modules/images.php:26, src/templates/dashboard/partials/modules/images.php:60, src/templates/dashboard/partials/modules/images.php:70, src/templates/dashboard/partials/modules/minify.php:31, src/templates/dashboard/partials/modules/minify.php:100, src/templates/dashboard/partials/modules/minify.php:114
 msgid "Active"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2120, src/templates/dashboard/partials/modules/cache.php:30, src/templates/dashboard/partials/modules/database.php:38, src/templates/dashboard/partials/modules/images.php:29, src/templates/dashboard/partials/modules/minify.php:34
+#: src/includes/class-wp-optimize-commands.php:2135, src/templates/dashboard/partials/modules/cache.php:30, src/templates/dashboard/partials/modules/database.php:38, src/templates/dashboard/partials/modules/images.php:29, src/templates/dashboard/partials/modules/minify.php:34
 msgid "Inactive"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2276
+#: src/includes/class-wp-optimize-commands.php:2291
 msgid "1st"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2276
+#: src/includes/class-wp-optimize-commands.php:2291
 msgid "2nd"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2376
+#: src/includes/class-wp-optimize-commands.php:2391
 msgid "Warning: you should read the FAQ about the risks of this operation first."
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2397
+#: src/includes/class-wp-optimize-commands.php:2412
 msgid "Scheduled Optimization"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2398
+#: src/includes/class-wp-optimize-commands.php:2413
 msgid "Next scheduled run"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2399
+#: src/includes/class-wp-optimize-commands.php:2414
 msgid "No scheduled optimization"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2400
+#: src/includes/class-wp-optimize-commands.php:2415
 msgid "Add optimization tasks"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2401, src/templates/images/smush.php:165
+#: src/includes/class-wp-optimize-commands.php:2416, src/templates/images/smush.php:165
 msgid "Select all"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2402
+#: src/includes/class-wp-optimize-commands.php:2417
 msgid "Un-Select All"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2404
+#: src/includes/class-wp-optimize-commands.php:2419
 msgid "Run an optimization every"
 msgstr ""
 
-#: src/includes/class-wp-optimize-commands.php:2405
+#: src/includes/class-wp-optimize-commands.php:2420
 msgid "Add optimization"
 msgstr ""
 
 #. translators: %s is the cleaned up memory size.
 #. translators: %s = bytes saved
-#: src/includes/class-wp-optimize-commands.php:2487, src/templates/dashboard/partials/modules/images.php:112
+#: src/includes/class-wp-optimize-commands.php:2502, src/templates/dashboard/partials/modules/images.php:117
 msgid "%s saved"
 msgstr ""
 
@@ -2026,125 +2026,132 @@ msgstr ""
 msgid "HTTP Code"
 msgstr ""
 
-#. translators: %1$s are bold html tags to make some of the text bold, %2$s are closing tags
-#: src/includes/class-wp-optimize-notices.php:38
-msgid "Make your site even %1$s faster with Premium %2$s."
+#. translators: 1: Discount percentage, 2: Coupon code.
+#: src/includes/class-wp-optimize-notices.php:39
+msgid "Save %1$s by entering the following coupon code at checkout: %2$s"
 msgstr ""
 
-#. translators: %1$s are bold html tags to make some of the text bold, %2$s are closing tags
-#: src/includes/class-wp-optimize-notices.php:40
-msgid "Identify orphaned images, load pages faster and get %1$s premium support %2$s."
-msgstr ""
-
-#: src/includes/class-wp-optimize-notices.php:41
-msgid "Get advanced options, like the ability to optimize your site using WP-CLI."
-msgstr ""
-
-#. translators: %1$s are bold html tags to make some of the text bold, %2$s are closing tags
 #: src/includes/class-wp-optimize-notices.php:43
-msgid "Premium is %1$s compatible with WordPress multisite, WooCommerce and other add-ons %2$s, including multilingual and multi-currency WordPress plugins."
+msgid "Get my Black Friday discount"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:46
-msgid "Save 20% with code blackfridaysale2025"
+#. translators: 1: Discount percentage, 2: AIOS coupon code.
+#: src/includes/class-wp-optimize-notices.php:45
+msgid "Save %1$s on AIOS Premium with coupon code: %2$s"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:51
-msgid "Make sure you backup before you optimize your database"
+#. translators: 1: Discount percentage, 2: UpdraftPlus coupon code.
+#: src/includes/class-wp-optimize-notices.php:47
+msgid "Save %1$s on UpdraftPlus Premium with coupon code: %2$s"
 msgstr ""
 
 #: src/includes/class-wp-optimize-notices.php:52
+msgid "Make sure you backup before you optimize your database"
+msgstr ""
+
+#: src/includes/class-wp-optimize-notices.php:53
 msgid "UpdraftPlus is the world's most trusted backup plugin, from the owners of WP-Optimize."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:62
+#: src/includes/class-wp-optimize-notices.php:63
 msgid "Save time and money."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:62
+#: src/includes/class-wp-optimize-notices.php:63
 msgid "Manage multiple sites from one location."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:63
+#: src/includes/class-wp-optimize-notices.php:64
 msgid "Back up, update and manage multiple WordPress websites centrally."
 msgstr ""
 
 #. translators: %1$s is an anchor tag to WP-Optimize support forum, %2$s is closing tags
-#: src/includes/class-wp-optimize-notices.php:73
+#: src/includes/class-wp-optimize-notices.php:74
 msgid "We noticed WP-Optimize has kept your site running fast for a while."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:73
+#: src/includes/class-wp-optimize-notices.php:74
 msgid "If you like us, please consider leaving us a positive review."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:73
+#: src/includes/class-wp-optimize-notices.php:74
 msgid "If you have any issues or questions please contact %1$s support. %2$s"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:73
+#: src/includes/class-wp-optimize-notices.php:74
 msgid "Thank you so much!"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:84
+#: src/includes/class-wp-optimize-notices.php:85
 msgid "Want to improve WP-Optimize for speakers of your language? Go here for instructions"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:94
+#: src/includes/class-wp-optimize-notices.php:95
 msgid "Perform optimizations while your visitors sleep"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:95
+#: src/includes/class-wp-optimize-notices.php:96
 msgid "Schedule optimizations for set times e.g. overnight when server resources are high."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:105
+#: src/includes/class-wp-optimize-notices.php:106
 msgid "Manage a multisite installation?"
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:106
+#: src/includes/class-wp-optimize-notices.php:107
 msgid "Optimize any site (or combination of sites) on the multisite network."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:106
+#: src/includes/class-wp-optimize-notices.php:107
 msgid "Give the right permissions to the right users."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:116
+#: src/includes/class-wp-optimize-notices.php:117
 msgid "Remove unwanted images for better site performance."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:117
+#: src/includes/class-wp-optimize-notices.php:118
 msgid "WP-Optimize Premium comes with a feature to easily remove orphaned images, or images that exceed a certain size from your website."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:127
+#: src/includes/class-wp-optimize-notices.php:128
 msgid "Secure your site"
 msgstr ""
 
 #. translators: %1$s is the name of plugin and %2$s is the name of the team
-#: src/includes/class-wp-optimize-notices.php:129
+#: src/includes/class-wp-optimize-notices.php:130
 msgid "The %1$s plugin from %2$s."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:140
-msgid "20% off - Black Friday Sale"
+#: src/includes/class-wp-optimize-notices.php:142
+msgid "Get 40% off your first year with WP-Optimize Premium"
 msgstr ""
 
-#. translators: %s is a link to pricing/check out page
-#: src/includes/class-wp-optimize-notices.php:142
-msgid "%s at checkout."
+#: src/includes/class-wp-optimize-notices.php:143
+msgid "This year we're going big for Black Friday."
 msgstr ""
 
-#: src/includes/class-wp-optimize-notices.php:142
-msgid "Hurry, offer ends 2 December."
+#: src/includes/class-wp-optimize-notices.php:143
+msgid "This is your only opportunity to try out Premium at 40% off."
+msgstr ""
+
+#: src/includes/class-wp-optimize-notices.php:143
+msgid "Hurry, offer ends on the 2nd Dec 2026."
+msgstr ""
+
+#: src/includes/class-wp-optimize-notices.php:155
+msgid "This Black Friday Only"
+msgstr ""
+
+#: src/includes/class-wp-optimize-notices.php:156
+msgid "We're not going to do this again soon: Up to 75% off our other essential WordPress tools."
 msgstr ""
 
 #: src/includes/class-wp-optimize-options.php:167
 msgid "Auto backup option updated."
 msgstr ""
 
-#: src/includes/class-wp-optimize-options.php:299
+#: src/includes/class-wp-optimize-options.php:325
 msgid "Settings updated."
 msgstr ""
 
@@ -2250,12 +2257,12 @@ msgstr ""
 msgid "Redirection is enabled"
 msgstr ""
 
-#: src/includes/class-wp-optimize-utils.php:503, src/templates/notices/horizontal-notice.php:25
+#: src/includes/class-wp-optimize-utils.php:519, src/templates/notices/horizontal-notice.php:25
 msgid "Never"
 msgstr ""
 
 #. translators: %s = human-readable time difference
-#: src/includes/class-wp-optimize-utils.php:505
+#: src/includes/class-wp-optimize-utils.php:521
 msgid "%s ago"
 msgstr ""
 
@@ -2318,8 +2325,99 @@ msgid "Options can only be saved by network admin"
 msgstr ""
 
 #. translators: %s is an ajax command name
-#: src/includes/class-wpo-ajax.php:376
+#: src/includes/class-wpo-ajax.php:380
 msgid "The command \"%s\" was not found"
+msgstr ""
+
+#. translators: %s: PHP version of this site
+#: src/includes/class-wpo-analytics-provider.php:257
+msgid "Burst Statistics cannot be installed from here on PHP %s."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:259
+msgid "Update PHP to use Burst Statistics."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:263
+msgid "Your account is not allowed to activate plugins."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:263
+msgid "Ask an administrator to activate Burst Statistics."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:267
+msgid "Plugin installation is disabled on this site (DISALLOW_FILE_MODS)."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:270
+msgid "Your account is not allowed to install plugins."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:270
+msgid "Ask an administrator to install Burst Statistics."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:330
+msgid "Unknown installation step."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:351
+msgid "You are not allowed to install plugins on this site."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:365
+msgid "Check the site's connection and file permissions, or install it from the Plugins screen."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:366
+msgid "Burst Statistics could not be downloaded from WordPress.org."
+msgstr ""
+
+#. translators: 1: minimum PHP version required by Burst, 2: PHP version of this site
+#: src/includes/class-wpo-analytics-provider.php:400
+msgid "Burst Statistics requires PHP %1$s or higher, this site runs PHP %2$s."
+msgstr ""
+
+#. translators: 1: minimum WordPress version required by Burst, 2: WordPress version of this site
+#: src/includes/class-wpo-analytics-provider.php:409
+msgid "Burst Statistics requires WordPress %1$s or higher, this site runs WordPress %2$s."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:428
+msgid "Burst Statistics is not installed yet."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:432
+msgid "You are not allowed to activate plugins on this site."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:440
+msgid "Activate it from the Plugins screen."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:441
+msgid "Burst Statistics could not be activated."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:461
+msgid "Burst Statistics is not active."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:472
+msgid "The Google Analytics setting could not be saved."
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:511
+msgid "Cookie"
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:512
+msgid "Cookieless fingerprint"
+msgstr ""
+
+#: src/includes/class-wpo-analytics-provider.php:513
+msgid "Cookieless"
 msgstr ""
 
 #: src/includes/class-wpo-onboarding.php:80
@@ -2406,7 +2504,7 @@ msgstr ""
 msgid "Install and continue"
 msgstr ""
 
-#: src/includes/class-wpo-onboarding.php:444, src/includes/class-wpo-onboarding.php:448
+#: src/includes/class-wpo-onboarding.php:444, src/includes/class-wpo-onboarding.php:448, src/templates/minify/analytics-settings-tab.php:40
 msgid "Upgrade to Premium"
 msgstr ""
 
@@ -2458,7 +2556,7 @@ msgstr ""
 msgid "This will only take a moment."
 msgstr ""
 
-#: src/includes/class-wpo-onboarding.php:559, src/templates/dashboard/partials/modules/images.php:72
+#: src/includes/class-wpo-onboarding.php:559, src/templates/dashboard/partials/modules/images.php:77
 msgid "Remove unused images"
 msgstr ""
 
@@ -2566,49 +2664,66 @@ msgstr ""
 msgid "Exit setup"
 msgstr ""
 
-#: src/minify/class-wp-optimize-minify-admin.php:86
+#: src/minify/class-wp-optimize-minify-admin.php:91
+msgid "Downloading Burst…"
+msgstr ""
+
+#: src/minify/class-wp-optimize-minify-admin.php:92
+msgid "Activating…"
+msgstr ""
+
+#: src/minify/class-wp-optimize-minify-admin.php:93
+msgid "Applying recommended settings…"
+msgstr ""
+
+#. translators: 1: current step number, 2: total number of steps
+#: src/minify/class-wp-optimize-minify-admin.php:95
+msgid "(Step %1$s of %2$s)"
+msgstr ""
+
+#: src/minify/class-wp-optimize-minify-admin.php:108
 msgid "WP-Optimize Minify requires the PHP mbstring module to be installed on the server; please ask your web hosting company for advice on how to enable it on your server."
 msgstr ""
 
 #. translators: %s is a directory
-#: src/minify/class-wp-optimize-minify-admin.php:107
+#: src/minify/class-wp-optimize-minify-admin.php:129
 msgid "WP-Optimize Minify needs write permissions on the folder %s."
 msgstr ""
 
 #. translators: %s is a file permissions code
-#: src/minify/class-wp-optimize-minify-admin.php:115
+#: src/minify/class-wp-optimize-minify-admin.php:137
 msgid "The current permissions for WP-Optimize Minify are chmod %s."
 msgstr ""
 
 #. translators: %s is a file permissions code
-#: src/minify/class-wp-optimize-minify-admin.php:123
+#: src/minify/class-wp-optimize-minify-admin.php:145
 msgid "If you need something more than %s for it to work, then your server is probably misconfigured."
 msgstr ""
 
-#: src/minify/class-wp-optimize-minify-admin.php:125
+#: src/minify/class-wp-optimize-minify-admin.php:147
 msgid "Please contact your hosting provider."
 msgstr ""
 
 #. translators: 1: File type (CSS/JS), 2: HTTP protocol
-#: src/minify/class-wp-optimize-minify-admin.php:222
+#: src/minify/class-wp-optimize-minify-admin.php:237
 msgid "Merging %1$s files may improve performance on HTTP/1.1, but could reduce speed on HTTP/2/3.<br><b>Note:</b> Your site is currently using %2$s."
 msgstr ""
 
 #. translators: %s: File type (CSS/JS)
-#: src/minify/class-wp-optimize-minify-admin.php:231
+#: src/minify/class-wp-optimize-minify-admin.php:246
 msgid "Combines multiple %s files into one to reduce HTTP requests."
 msgstr ""
 
-#: src/minify/class-wp-optimize-minify-admin.php:234
+#: src/minify/class-wp-optimize-minify-admin.php:249
 msgid "May improve performance on HTTP/1.1, but could reduce speed on HTTP/2/3."
 msgstr ""
 
-#: src/minify/class-wp-optimize-minify-admin.php:235
+#: src/minify/class-wp-optimize-minify-admin.php:250
 msgid "Disable this option if your site experiences issues."
 msgstr ""
 
 #. translators: %s: HTTP protocol
-#: src/minify/class-wp-optimize-minify-admin.php:238
+#: src/minify/class-wp-optimize-minify-admin.php:253
 msgid "Note: Your site is currently using %s."
 msgstr ""
 
@@ -3505,64 +3620,64 @@ msgid "Set up database"
 msgstr ""
 
 #. translators: %1$d active, %2$d total
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:90
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:113
 msgid "%1$d OF %2$d MODULES ACTIVE"
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:117
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:142
 msgid "You're almost set up"
 msgstr ""
 
 #. translators: %s = comma-separated module names
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:124, src/includes/dashboard/class-wp-optimize-dashboard.php:110
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:149, src/includes/dashboard/class-wp-optimize-dashboard.php:135
 msgid "%s is active."
 msgid_plural "%s are active."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s = comma-separated module names
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:131
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:156
 msgid "%s is available when you're ready."
 msgid_plural "%s are available when you're ready."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:106
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:131
 msgid "Your site is optimised"
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:96
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:121
 msgid "Get started"
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:97
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:122
 msgid "Make your site faster in a few clicks"
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:98
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:123
 msgid "WP-Optimize can cache pages, compress images, clean your database, and minify code."
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:99
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:124
 msgid "Pick a module below or let us set up the basics for you."
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:104
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:129
 msgid "Quick setup"
 msgstr ""
 
 #. translators: %d = days
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:147
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:173
 msgid "Running for %d day"
 msgid_plural "Running for %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:150
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:176
 msgid "Installed today"
 msgstr ""
 
-#: src/includes/dashboard/class-wp-optimize-dashboard.php:194, src/includes/dashboard/class-wp-optimize-dashboard.php:196
+#: src/includes/dashboard/class-wp-optimize-dashboard.php:221, src/includes/dashboard/class-wp-optimize-dashboard.php:223
 msgid "and"
 msgstr ""
 
@@ -3602,6 +3717,64 @@ msgstr ""
 msgid "Invalid feature name received"
 msgstr ""
 
+#. translators: %s is the word "enabled" in bold
+#. translators: %s is the word "disabled" in bold
+#: src/templates/cache/browser-cache-control-panel.php:21, src/templates/cache/browser-cache-control-panel.php:27
+msgid "Browser static file caching headers are currently %s."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:21
+msgid "enabled"
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:27
+msgid "disabled"
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:66
+msgid "Follow this link to read the article about how to enable browser cache with your server software."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:54
+msgid "Expiration time:"
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:56
+msgid "day(s)"
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:58
+msgid "hour(s)"
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:62
+msgid "Empty or 0 values disable the headers."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:75
+msgid "The .htaccess file already contains browser static caching settings, but browser caching is not functioning as expected."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:77
+msgid "This indicates that your webserver does not support .htaccess browser caching rules."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:79
+msgid "To further investigate this, you must contact your web hosting provider."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:42
+msgid "Error: Unable to Check browser cache."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:43
+msgid "We encountered a problem while checking if browser cache is enabled."
+msgstr ""
+
+#: src/templates/cache/browser-cache-control-panel.php:12
+msgid "Your website seems to use Cloudflare, which handles the browser caching rules."
+msgstr ""
+
 #: src/templates/cache/browser-cache.php:5
 msgid "Browser static file caching settings (via headers)"
 msgstr ""
@@ -3612,64 +3785,6 @@ msgstr ""
 
 #: src/templates/cache/browser-cache.php:7
 msgid "Follow this link to get more information."
-msgstr ""
-
-#. translators: %s is the word "enabled" in bold
-#. translators: %s is the word "disabled" in bold
-#: src/templates/cache/browser-cache.php:22, src/templates/cache/browser-cache.php:28
-msgid "Browser static file caching headers are currently %s."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:22
-msgid "enabled"
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:28
-msgid "disabled"
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:67
-msgid "Follow this link to read the article about how to enable browser cache with your server software."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:55
-msgid "Expiration time:"
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:57
-msgid "day(s)"
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:59
-msgid "hour(s)"
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:63
-msgid "Empty or 0 values disable the headers."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:78
-msgid "The .htaccess file already contains browser static caching settings, but browser caching is not functioning as expected."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:80
-msgid "This indicates that your webserver does not support .htaccess browser caching rules."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:82
-msgid "To further investigate this, you must contact your web hosting provider."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:43
-msgid "Error: Unable to Check browser cache."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:44
-msgid "We encountered a problem while checking if browser cache is enabled."
-msgstr ""
-
-#: src/templates/cache/browser-cache.php:13
-msgid "Your website seems to use Cloudflare, which handles the browser caching rules."
 msgstr ""
 
 #: src/templates/cache/gzip-compression-control-panel.php:38
@@ -3931,7 +4046,7 @@ msgstr ""
 msgid "Automatically detect and preload LCP elements to improve page load performance."
 msgstr ""
 
-#: src/templates/cache/page-cache-lcp-settings.php:19, src/templates/dashboard/partials/promo-bar.php:47, src/templates/dashboard/partials/modules/cache.php:100, src/templates/dashboard/partials/modules/images.php:101
+#: src/templates/cache/page-cache-lcp-settings.php:19, src/templates/dashboard/partials/promo-bar.php:47, src/templates/dashboard/partials/modules/cache.php:100, src/templates/dashboard/partials/modules/images.php:106
 msgid "Learn more"
 msgstr ""
 
@@ -4587,7 +4702,7 @@ msgstr ""
 msgid "Clear compression statistics"
 msgstr ""
 
-#: src/templates/images/smush-popup.php:58
+#: src/templates/images/smush-popup.php:60
 msgid "Download log file"
 msgstr ""
 
@@ -4648,7 +4763,7 @@ msgstr ""
 msgid "Read our article \"Lossy vs Lossless image compression\""
 msgstr ""
 
-#: src/templates/images/smush.php:81, src/templates/dashboard/partials/modules/images.php:62
+#: src/templates/images/smush.php:81, src/templates/dashboard/partials/modules/images.php:67
 msgid "WebP conversion"
 msgstr ""
 
@@ -5013,48 +5128,44 @@ msgstr ""
 msgid "Load my JS files from the CDN, even when \"defer for Pagespeed Insights\" is enabled"
 msgstr ""
 
-#: src/templates/minify/analytics-settings-tab.php:8
-msgid "Reduce the performance impact caused by analytics scripts."
+#: src/templates/minify/analytics-settings-tab.php:16
+msgid "See how many people visit your site without slowing it down."
 msgstr ""
 
-#: src/templates/minify/analytics-settings-tab.php:9
-msgid "Serve Google Analytics (GA) scripts locally by selecting Gtag.js or choose a lightweight alternative to GA by selecting Minimal Analytics."
+#: src/templates/minify/analytics-settings-tab.php:17
+msgid "Burst runs on your own site and needs no account."
 msgstr ""
 
-#: src/templates/minify/analytics-settings-tab.php:10
-msgid "More information about the Google Analytics feature here"
+#: src/templates/minify/analytics-settings-tab.php:18
+msgid "Google Analytics is available in WP-Optimize Premium."
 msgstr ""
 
-#: src/templates/minify/analytics-settings-tab.php:26
-msgid "Enable Google Analytics"
+#: src/templates/minify/analytics-settings-tab.php:29
+msgid "Google Analytics"
+msgstr ""
+
+#: src/templates/minify/analytics-settings-tab.php:32
+msgid "Connect your existing Google Analytics property"
 msgstr ""
 
 #: src/templates/minify/analytics-settings-tab.php:33
-msgid "Tracking ID"
+msgid "Available in WP-Optimize Premium"
+msgstr ""
+
+#: src/templates/minify/analytics-settings-tab.php:35
+msgid "Requires a Google account and tracking ID"
 msgstr ""
 
 #: src/templates/minify/analytics-settings-tab.php:36
-msgid "Where to find Google Analytics tracking ID?"
+msgid "Visitor data is processed by Google"
 msgstr ""
 
-#: src/templates/minify/analytics-settings-tab.php:40
-msgid "Analytics Script"
+#: src/templates/minify/analytics-settings-tab.php:37
+msgid "Serve Gtag.js locally, or use Minimal Analytics"
 msgstr ""
 
-#: src/templates/minify/analytics-settings-tab.php:43
-msgid "Gtag.js v4 (~116KB GZipped)"
-msgstr ""
-
-#: src/templates/minify/analytics-settings-tab.php:44
-msgid "Minimal Analytics.js (~3KB GZipped)"
-msgstr ""
-
-#: src/templates/minify/analytics-settings-tab.php:46
-msgid "Which analytics script should I use?"
-msgstr ""
-
-#: src/templates/minify/analytics-settings-tab.php:54
-msgid "Upgrade to WP-Optimize Premium to unlock advanced analytics feature."
+#: src/templates/minify/analytics-settings-tab.php:38
+msgid "Usually needs a cookie consent banner"
 msgstr ""
 
 #: src/templates/minify/asset-preload.php:2
@@ -6413,7 +6524,7 @@ msgstr ""
 msgid "Easy Updates Manager is an obvious choice for anyone wanting to take control of their website updates."
 msgstr ""
 
-#: src/templates/settings/may-also-like.php:389
+#: src/templates/settings/may-also-like.php:389, src/templates/minify/analytics/burst-card.php:16
 msgid "Burst Statistics"
 msgstr ""
 
@@ -6635,40 +6746,148 @@ msgstr ""
 msgid "Easy multi-site dashboard"
 msgstr ""
 
-#: src/templates/dashboard/partials/savings-summary.php:44
+#: src/templates/dashboard/partials/savings-summary.php:42
 msgid "No savings yet — we'll track them here."
 msgstr ""
 
-#: src/templates/dashboard/partials/savings-summary.php:45
+#: src/templates/dashboard/partials/savings-summary.php:43
 msgid "Typical sites free up 50–200 MB"
 msgstr ""
 
-#: src/templates/dashboard/partials/savings-summary.php:39
+#: src/templates/dashboard/partials/savings-summary.php:37
 msgid "Freed so far across all optimisations"
 msgstr ""
 
-#: src/templates/dashboard/partials/savings-summary.php:50
+#: src/templates/dashboard/partials/savings-summary.php:48
 msgid "Where savings come from"
 msgstr ""
 
 #. translators: %s = human size e.g. "31.6 MB"
-#: src/templates/dashboard/partials/savings-summary.php:71
+#: src/templates/dashboard/partials/savings-summary.php:69
 msgid "Media: %s"
 msgstr ""
 
 #. translators: %s = human size
-#: src/templates/dashboard/partials/savings-summary.php:78
+#: src/templates/dashboard/partials/savings-summary.php:76
 msgid "Database: %s"
 msgstr ""
 
 #. translators: %s = human size
-#: src/templates/dashboard/partials/savings-summary.php:85
+#: src/templates/dashboard/partials/savings-summary.php:83
 msgid "Cache: %s"
 msgstr ""
 
 #. translators: %s = human size
-#: src/templates/dashboard/partials/savings-summary.php:92
+#: src/templates/dashboard/partials/savings-summary.php:90
 msgid "Files: %s"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-card.php:17
+msgid "Recommended"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-card.php:19
+msgid "Self-hosted analytics by Burst, part of Team Updraft"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-card.php:21
+msgid "No account or tracking ID needed"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-card.php:22
+msgid "Data stays in your own WordPress database"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-card.php:23
+msgid "Lightweight script, no third-party requests"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-card.php:24
+msgid "Dashboard right inside WordPress"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:11
+msgid "Activate Burst"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:11
+msgid "Enable Burst"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:12
+msgid "Use Burst Statistics"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:34
+msgid "Get Burst Statistics on WordPress.org"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:29
+msgid "Installs the free Burst Statistics plugin from WordPress.org and switches it on with recommended settings, without a setup wizard."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:30, src/templates/minify/analytics/burst-panel.php:27
+msgid "You can deactivate it anytime."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:25
+msgid "Burst Statistics is already installed."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:26
+msgid "This activates it with recommended settings, without a setup wizard."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:22
+msgid "Burst Statistics is already active on this site."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-panel.php:23
+msgid "This only records Burst as your analytics tool and turns off the Google Analytics script."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:16
+msgid "Burst Statistics is active"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:17
+msgid "Tracking has started."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:17
+msgid "Your first visits show up in the dashboard within a few minutes."
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:22
+msgid "Tracking method"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:26
+msgid "Data storage"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:27
+msgid "Your WordPress database"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:30
+msgid "Configuration"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:31
+msgid "Recommended defaults"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:35
+msgid "Open Burst dashboard"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:36
+msgid "Burst settings"
+msgstr ""
+
+#: src/templates/minify/analytics/burst-success.php:38
+msgid "Switch to Google Analytics"
 msgstr ""
 
 #: src/templates/dashboard/partials/modules/cache.php:42
@@ -6759,84 +6978,88 @@ msgstr ""
 msgid "Media"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/images.php:40
+#: src/templates/dashboard/partials/modules/images.php:45
 msgid "No images compressed yet"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/images.php:37
-msgid "images compressed"
-msgstr ""
+#: src/templates/dashboard/partials/modules/images.php:40
+msgid "image compressed"
+msgid_plural "images compressed"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/templates/dashboard/partials/modules/images.php:43
+#: src/templates/dashboard/partials/modules/images.php:48
 msgid "Shrinks images automatically without visible quality loss, like packing a suitcase more efficiently."
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/images.php:52
+#: src/templates/dashboard/partials/modules/images.php:57
 msgid "Auto optimization"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/images.php:85
+#: src/templates/dashboard/partials/modules/images.php:90
 msgid "Available"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/images.php:79
+#: src/templates/dashboard/partials/modules/images.php:84
 msgid "%d unused"
 msgid_plural "%d unused"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/templates/dashboard/partials/modules/images.php:99
+#: src/templates/dashboard/partials/modules/images.php:104
 msgid "Find and remove unused images to free up storage with Premium."
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/images.php:117
+#: src/templates/dashboard/partials/modules/images.php:122
 msgid "Manage media"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:45
+#: src/templates/dashboard/partials/modules/minify.php:50
 msgid "Not set up yet"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:42
-msgid "files minified"
-msgstr ""
+#: src/templates/dashboard/partials/modules/minify.php:45
+msgid "file minified"
+msgid_plural "files minified"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/templates/dashboard/partials/modules/minify.php:48
+#: src/templates/dashboard/partials/modules/minify.php:53
 msgid "Strips unnecessary code from JavaScript and CSS files, like removing packaging so only the product gets delivered."
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:57
+#: src/templates/dashboard/partials/modules/minify.php:62
 msgid "Optimise JavaScript"
 msgstr ""
 
 #. translators: %d = number of files
-#: src/templates/dashboard/partials/modules/minify.php:63, src/templates/dashboard/partials/modules/minify.php:80
+#: src/templates/dashboard/partials/modules/minify.php:68, src/templates/dashboard/partials/modules/minify.php:85
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/templates/dashboard/partials/modules/minify.php:74
+#: src/templates/dashboard/partials/modules/minify.php:79
 msgid "Optimise CSS"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:91
+#: src/templates/dashboard/partials/modules/minify.php:96
 msgid "Fonts cached locally"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:105
+#: src/templates/dashboard/partials/modules/minify.php:110
 msgid "Analytics hosted locally"
 msgstr ""
 
 #. translators: %s = time ago
-#: src/templates/dashboard/partials/modules/minify.php:127
+#: src/templates/dashboard/partials/modules/minify.php:132
 msgid "Last rebuilt: %s"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:124
+#: src/templates/dashboard/partials/modules/minify.php:129
 msgid "%1$s saved · %2$s"
 msgstr ""
 
-#: src/templates/dashboard/partials/modules/minify.php:133
+#: src/templates/dashboard/partials/modules/minify.php:138
 msgid "Manage minification"
 msgstr ""
