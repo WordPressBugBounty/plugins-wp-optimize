@@ -107,7 +107,7 @@ class WP_Optimize_Minify_Front_End {
 	 * @return bool
 	 */
 	private function is_cache_preload() {
-		return isset($_SERVER['HTTP_X_WP_OPTIMIZE_CACHE_PRELOAD']) && 0 === strcmp(sanitize_text_field(wp_unslash($_SERVER['HTTP_X_WP_OPTIMIZE_CACHE_PRELOAD'])), 'Yes');
+		return isset($_SERVER['HTTP_X_WP_OPTIMIZE_CACHE_PRELOAD']) && hash_equals(wp_hash('wpo_preload'), sanitize_text_field(wp_unslash($_SERVER['HTTP_X_WP_OPTIMIZE_CACHE_PRELOAD'])));
 	}
 
 	/**
@@ -2062,16 +2062,42 @@ class WP_Optimize_Minify_Front_End {
 		$scripts = $this->get_scripts($buffer);
 		if (empty($scripts)) return $buffer;
 
+		// Allow only module URLs on the site's own hosts and port.
+		$cdn_url = empty($this->options['cdn_url']) ? '' : $this->options['cdn_url'];
+		$trusted_hosts_raw = array(
+			wp_parse_url(home_url(), PHP_URL_HOST),
+			wp_parse_url(site_url(), PHP_URL_HOST),
+			wp_parse_url(network_home_url(), PHP_URL_HOST),
+			wp_parse_url(network_site_url(), PHP_URL_HOST),
+		);
+		if (!empty($cdn_url)) {
+			// Bare-domain values (cdn.example.com) are valid per the setting's documented format.
+			// Prepend // so wp_parse_url() treats the string as a URL and extracts the host.
+			$cdn_host = preg_replace('#^(https?:)?//#i', '', trim($cdn_url));
+			$trusted_hosts_raw[] = wp_parse_url('//' . $cdn_host, PHP_URL_HOST);
+		}
+		$trusted_hosts = array_filter(array_unique(array_map('strtolower', array_map('strval', $trusted_hosts_raw))));
+		// Determine the site's own port (null = standard 80/443).
+		$site_port = wp_parse_url(site_url(), PHP_URL_PORT);
+
 		foreach ($scripts as $script) {
 			if ("module" !== $script['type']) continue;
 
 			$href = WP_Optimize_Minify_Functions::get_hurl($script['url']);
 			if (WP_Optimize_Minify_Functions::is_minified_css_js_filename($href)) continue;
 
-			$asset_content = WP_Optimize_Minify_Functions::get_asset_content($href);
+			// Reject any module whose host doesn't exactly match a trusted host, or
+			// whose port differs from the site's configured port.
+			$href_host = strtolower((string) wp_parse_url($href, PHP_URL_HOST));
+			$href_port = wp_parse_url($href, PHP_URL_PORT);
+			if (!in_array($href_host, $trusted_hosts, true)) continue;
+			if ($href_port !== $site_port) continue;
+
+			// Module scripts are only read from the local filesystem.
+			$asset_content = WP_Optimize_Minify_Functions::get_asset_content($href, 'js', false);
+			if ('local' !== $asset_content['method']) continue;
 			$code = $asset_content['content'];
-			
-			
+
 			if (WP_Optimize_Minify_Functions::has_js_import_statements($code)) {
 				// If the module script contains import statements, we cannot safely minify or cache it, so skip it.
 				continue;
@@ -2098,14 +2124,17 @@ class WP_Optimize_Minify_Front_End {
 			$meta_log = $this->meta_log_initialization($log_header);
 			$code = '';
 
-			// create cache files and urls
-			$file_name = 'wpo-minify-'.$handle_no_slash.($minify_js ? '.min' : '');
+			// Name cache files from a hash of the URL so that two tags with the same id
+			// cannot overwrite each other's cached bundle.
+			$url_hash = substr(hash('sha256', $href), 0, 16);
+			$file_name = 'wpo-minify-'.$url_hash.($minify_js ? '.min' : '');
 			$file = $cache_dir.'/'.$file_name.'.js';
 			$meta_json_file = $cache_base_dir.'/'.'meta.json';
 			$file_url = WP_Optimize_Minify_Functions::get_protocol($cache_dir_url.'/'.$file_name.'.js');
 
 			// download, minify, cache
-			$tkey = 'js-'.hash('adler32', $handle_no_slash . $href).'.js';
+			// The 'v2-' prefix invalidates transients written by earlier versions.
+			$tkey = 'v2-js-'.hash('sha256', $handle_no_slash . $href).'.js';
 			$json = WP_Optimize_Minify_Cache_Functions::get_transient($tkey);
 			if (false === $json) {
 				$enable_minification = $minify_js && !WP_Optimize_Minify_Functions::is_minified_css_js_filename($href);
@@ -2136,6 +2165,9 @@ class WP_Optimize_Minify_Front_End {
 			$log['files'][$handle] = $res['log'];
 			$log['files'][$handle]['version'] = $version;
 			$log['files'][$handle]['last_modified'] = $last_modified;
+			// Store the transient key so fetch_and_remove_temp_minify_cache_files() can delete it
+			// without having to reconstruct the v2-sha256 formula.
+			$log['files'][$handle]['transient'] = $tkey;
 
 			// If code is empty (nothing to minify) break loop
 			if (empty($code)) continue;

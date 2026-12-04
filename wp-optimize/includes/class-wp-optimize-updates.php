@@ -53,6 +53,10 @@ class WP_Optimize_Updates {
 		'4.7.1' => array(
 			'update_471_migrate_cron_schedule_names',
 		),
+		'4.7.2' => array(
+			'update_472_reset_minify_module_cache',
+			'update_472_purge_page_cache',
+		),
 	);
 
 	/**
@@ -482,6 +486,25 @@ class WP_Optimize_Updates {
 		if (!WP_Optimize()->get_options()->get_option('enable_browser_cache')) return;
 
 		WP_Optimize()->get_browser_cache()->restore();
+	}
+
+	/**
+	 * Purge all Minify cache files on upgrade to 4.7.2 to clear any stale module bundles.
+	 */
+	private static function update_472_reset_minify_module_cache() {
+		if (self::is_new_install()) return;
+		if (!class_exists('WP_Optimize_Minify_Cache_Functions')) {
+			include_once WPO_PLUGIN_MAIN_PATH . 'minify/class-wp-optimize-minify-cache-functions.php';
+		}
+		WP_Optimize_Minify_Cache_Functions::reset();
+	}
+
+	/**
+	 * Purge the page cache on upgrade to clear any stale entries written before the fix.
+	 */
+	private static function update_472_purge_page_cache() {
+		if (self::is_new_install()) return;
+		WP_Optimize()->get_page_cache()->purge();
 	}
 }
 

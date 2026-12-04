@@ -259,8 +259,7 @@ class WP_Optimize_Minify_Functions {
 	 */
 	public static function minify_css_string($css) {
 		$css = apply_filters('wpo_minify_css_string', $css);
-		$minifier = new Minify\CSS($css);
-		$minifier->setMaxImportSize(15); // [css only] embed assets up to 15 Kb (default 5Kb) - processes gif, png, jpg, jpeg, svg & woff
+		$minifier = new WP_Optimize_Minify_CSS($css);
 		$min = $minifier->minify();
 		if (false !== $min) {
 			return self::compat_urls($min);
@@ -334,7 +333,7 @@ class WP_Optimize_Minify_Functions {
 	public static function minify_js_string($js) {
 		$js = apply_filters('wpo_minify_js_string', $js);
 		// PHP Minify from https://github.com/matthiasmullie/minify
-		$minifier = new Minify\JS($js);
+		$minifier = new WP_Optimize_Minify_JS($js);
 		$min = $minifier->minify();
 		if (false !== $min && (strlen(trim($js)) === strlen(trim($min)) || strlen(trim($min)) > 0)) {
 			return self::compat_urls($min);
@@ -537,7 +536,7 @@ class WP_Optimize_Minify_Functions {
 			}
 
 			// Download @import
-			$asset_content = WP_Optimize_Minify_Functions::get_asset_content($url);
+			$asset_content = WP_Optimize_Minify_Functions::get_asset_content($url, 'css');
 			$content = $asset_content['content'];
 			
 			if (!$content) return '';
@@ -617,7 +616,7 @@ class WP_Optimize_Minify_Functions {
 			'version' => $version
 		);
 
-		$asset_content = self::get_asset_content($hurl);
+		$asset_content = self::get_asset_content($hurl, $type);
 		$code = $asset_content['content'];
 
 		// If $code is empty:
@@ -649,10 +648,14 @@ class WP_Optimize_Minify_Functions {
 	/**
 	 * Get the content of an asset, whether local or remote
 	 *
-	 * @param string $url
+	 * @param string $url          Asset URL.
+	 * @param string $type         Expected file extension ('js' or 'css'). Empty allows both js and css.
+	 * @param bool   $allow_remote Whether to fall back to an HTTP request when local resolution fails.
+	 *                             Pass false for contexts where only local files are acceptable (e.g.
+	 *                             module scripts) to prevent outbound requests entirely.
 	 * @return array
 	 */
-	public static function get_asset_content($url) {
+	public static function get_asset_content($url, $type = '', $allow_remote = true) {
 
 		$wp_home = site_url();
 		$wp_domain = wp_parse_url($wp_home, PHP_URL_HOST);
@@ -667,14 +670,37 @@ class WP_Optimize_Minify_Functions {
 			}
 			clearstatcache();
 			if (file_exists($f)) {
-				$content = file_get_contents($f);
-				// check for php code, skip if found
-				if ("<?php" !== strtolower(substr($content, 0, 5)) && false === stripos($content, "<?php")) {
-					return array('content' => $content, 'method' => 'local');
+				// Use the normalised (unresolved) path for containment so symlinked directories
+				// are not penalised. realpath() is used only for the read, where resolving symlinks is correct.
+				$path = wp_normalize_path($f);
+				$real = realpath($f);
+				$inside = false;
+				foreach (array_filter(array_unique(array(
+					trailingslashit(wp_normalize_path(ABSPATH)),
+					trailingslashit(wp_normalize_path(WP_CONTENT_DIR)),
+					trailingslashit(wp_normalize_path(WP_PLUGIN_DIR)),
+				))) as $root) {
+					if (0 === strpos($path, $root)) {
+						$inside = true;
+						break;
+					}
 				}
+				if (false !== $real && $inside && !preg_match('#(^|/)\.\.(/|$)#', $path)) {
+					$ext = strtolower(pathinfo($real, PATHINFO_EXTENSION));
+					$allowed = '' === $type ? array('js', 'css') : array(strtolower($type));
+					if (in_array($ext, $allowed, true)) {
+						$content = file_get_contents($real);
+						// check for php code, skip if found
+						if ("<?php" !== strtolower(substr($content, 0, 5)) && false === stripos($content, "<?php")) {
+							return array('content' => $content, 'method' => 'local');
+						}
+					}
+				}
+				// Path escapes trusted roots or extension rejected; fall through to HTTP fallback.
 			}
 		}
 
+		if (!$allow_remote) return array('content' => '', 'method' => 'none');
 
 		// else, fallback to remote urls (or windows)
 		$content = self::download_remote($url);
@@ -686,7 +712,6 @@ class WP_Optimize_Minify_Functions {
 			return array('content' => $content, 'method' => 'remote');
 		}
 
-
 		// fallback when home_url != site_url
 		if (false !== stripos($url, $wp_domain) && home_url() !== site_url()) {
 			$nhurl = str_ireplace(site_url(), home_url(), $url);
@@ -695,7 +720,7 @@ class WP_Optimize_Minify_Functions {
 				return array('content' => $content, 'method' => 'remote');
 			}
 		}
-		
+
 		return array('content' => '', 'method' => 'none');
 	}
 

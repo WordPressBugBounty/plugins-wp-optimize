@@ -75,7 +75,10 @@ foreach ($requests as $url => $url_requests) {
 			$tb_id = md5($row->url);
 			$add_thickbox_for_urls[] = $tb_id;
 
-			$row->referrer = '<a title="' . esc_attr($row->url) . '" href="#TB_inline?width=350&height=500&inlineId=requests-detail-' .  esc_attr($tb_id) . '" class="thickbox">' . esc_html__('View all (including URLs with low 404 requests count)', 'wp-optimize') . '</a>';
+			// WordPress's esc_attr() does not double-encode, so a URL containing &lt; still
+			// decodes to < in .title and fires via Thickbox's jQuery .html(). Force
+			// double-encoding so the browser stores &lt; as literal text.
+			$row->referrer = '<a title="' . htmlspecialchars($row->url, ENT_QUOTES, 'UTF-8', true) . '" href="#TB_inline?width=350&height=500&inlineId=requests-detail-' .  esc_attr($tb_id) . '" class="thickbox">' . esc_html__('View all (including URLs with low 404 requests count)', 'wp-optimize') . '</a>';
 		}
 		?>
 		<tr>

@@ -4,8 +4,8 @@ Donate link: https://david.dw-perspective.org.uk/donate
 Tags: cache, caching, image cache, minify, performance cache, page speed, image optimizer, compress images, optimize database, clean database
 Requires PHP: 7.2
 Requires at least: 4.9
-Tested up to: 7.1
-Stable tag: 4.7.1
+Tested up to: 7.2
+Stable tag: 4.7.2
 License: GPLv2+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -382,6 +382,14 @@ If none of the above works, disable processing of JavaScript files in the minify
 
 
 == Changelog ==
+
+= 4.7.2 - 03/Dec/2026 =
+
+* FIX: Cache - Fixed an issue where saving widgets on the block-based Widgets screen or reordering sidebars did not purge the page cache
+* FIX: Cache - Fixed an issue where the page cache was purged on every Customizer widget preview keystroke instead of only on publish
+* TWEAK: Cache - Purge WPML language homepage cache when the site homepage cache is cleared
+* SECURITY: Fixed several vulnerabilities. An unauthenticated attacker could inject JavaScript into cached pages when page caching, HTML minification, and CSS processing are enabled, Font Awesome handling is set to "Exclude", and a locally-hosted Font Awesome stylesheet is enqueued. When the opt-in 404 Detector is enabled, an unauthenticated attacker could inject JavaScript that executes in an administrator's session if the administrator clicks "View all" on the 404 Detector report. When page caching is enabled, along with "Exclude stylesheets from page speed tests" or "Exclude scripts from page speed tests", an unauthenticated attacker could have their User-Agent stored in a cached page, stopping the stylesheets or scripts that Minify loads asynchronously from loading for all later visitors to that page. When HTML minification is enabled, an unauthenticated attacker could forge the internal cache-preload request header to make WP-Optimize minify the HTML of the page they request. Thanks to Wordfence for the responsible disclosure
+* SECURITY: Fixed several vulnerabilities found by our internal AI security audit. Any logged-in user could purge the entire page cache by sending a crafted AJAX request to the widget save actions. An unauthenticated visitor could see password-protected post content served from the page cache without entering the post password. When the Minify feature is enabled, a user with the Editor role could read server files outside the web root by publishing a post with a crafted script module URL, and could make the minifier include the contents of server files, including PHP files such as wp-config.php, in page output through inline style or script blocks
 
 = 4.7.1 - 06/Nov/2026 =
 
@@ -823,4 +831,4 @@ If none of the above works, disable processing of JavaScript files in the minify
 [See changelog for all versions](https://plugins.svn.wordpress.org/wp-optimize/trunk/changelog.txt).
 
 == Upgrade Notice ==
-* 4.7.1: A lot of tweaks and fixes - a recommended update for all
+* 4.7.2: Few security fixes - a recommended update for all

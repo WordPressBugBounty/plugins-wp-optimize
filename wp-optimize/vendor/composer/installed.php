@@ -3,7 +3,7 @@
         'name' => 'updraftplus/wp-optimize',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '5428e1a74258e4fea915ad91be67d1bba13da055',
+        'reference' => '17fcdfd0306986b3dea927f4442df36503584657',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -214,7 +214,7 @@
         'updraftplus/wp-optimize' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '5428e1a74258e4fea915ad91be67d1bba13da055',
+            'reference' => '17fcdfd0306986b3dea927f4442df36503584657',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

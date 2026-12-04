@@ -281,34 +281,6 @@ class WP_Optimize_Page_Cache_Preloader extends WP_Optimize_Preloader {
 	}
 
 	/**
-	 * Preload amp version from $url.
-	 *
-	 * @param string $url
-	 *
-	 * @return void
-	 */
-	public function preload_amp($url) {
-		if (!apply_filters('wpo_should_preload_amp', false, $url)) return;
-
-		$amp_args = array(
-			'httpversion' => '1.1',
-			'user-agent'  => WP_Optimize_Utils::get_user_agent(),
-			'timeout'     => 10,
-			'headers'     => array(
-				'X-WP-Optimize-Cache-Preload' => 'Yes',
-			),
-		);
-
-		$url = untrailingslashit($url) . '/amp/';
-
-		$amp_args = apply_filters('wpo_page_cache_preloader_amp_args', $amp_args, $url);
-
-		$this->log('preload_amp - ' . $url);
-
-		wp_remote_get($url, $amp_args);
-	}
-
-	/**
 	 * Check if sitemap exists then returns list of urls from sitemap file otherwise returns all posts urls.
 	 *
 	 * @return array
@@ -422,13 +394,15 @@ class WP_Optimize_Page_Cache_Preloader extends WP_Optimize_Preloader {
 
 		do {
 			$query = new WP_Query(array(
-				'post_type'         => 'any',
-				'post_status'       => 'publish',
-				'posts_per_page'    => $posts_per_page,
-				'offset'            => $offset,
-				'orderby'           => 'ID',
-				'order'             => 'ASC',
-				'cache_results'     => false, // disable cache to avoid memory error.
+				'post_type'           => 'any',
+				'post_status'         => 'publish',
+				'has_password'        => false,
+				'posts_per_page'      => $posts_per_page,
+				'offset'              => $offset,
+				'orderby'             => 'ID',
+				'order'               => 'ASC',
+				'ignore_sticky_posts' => true,
+				'cache_results'       => false, // disable cache to avoid memory error.
 			));
 
 			$posts_loaded = $query->post_count;
@@ -700,9 +674,10 @@ class WP_Optimize_Page_Cache_Preloader extends WP_Optimize_Preloader {
 	 * Add preloader headers
 	 *
 	 * @param array $headers Preload headers
+	 * @return array
 	 */
 	public function preload_headers($headers) {
-		$headers['X-WP-Optimize-Cache-Preload'] = 'Yes';
+		$headers['X-WP-Optimize-Cache-Preload'] = wp_hash('wpo_preload');
 		return $headers;
 	}
 

@@ -422,6 +422,12 @@ class WP_Optimize_Minify_Commands {
 	 * @return string
 	 */
 	private function get_transient_file($key, $value, $filename) {
+		// Module-script bundles store their exact transient key in the log entry
+		// to avoid having to reconstruct the v2-sha256 formula here.
+		if (!empty($value->transient)) {
+			return $value->transient . '.transient';
+		}
+
 		$url = $value->url;
 		$file_url = site_url().$url;
 		$file_ext = $this->get_file_extension($filename);

@@ -99,6 +99,13 @@ if (!function_exists('wpo_cache')) :
 			$no_cache_because[] = __('User has items in WooCommerce cart.', 'wp-optimize');
 		}
 
+		// Don't write to the cache when a post-password cookie is present. WordPress sets
+		// wp-postpass_* for any submitted password, right or wrong, so the response may
+		// contain protected content that must never reach the shared cache.
+		if (wpo_has_post_password_cookie()) {
+			$no_cache_because[] = __('A post-password cookie was detected (wp-postpass).', 'wp-optimize');
+		}
+
 		$can_cache_page = true;
 
 		if (defined('DONOTCACHEPAGE') && DONOTCACHEPAGE) {
@@ -980,6 +987,27 @@ if (!function_exists('wpo_send_rest_cache_headers')) :
 	}
 endif;
 
+if (!function_exists('wpo_has_post_password_cookie')) :
+/**
+ * Returns true when the current request carries a wp-postpass_* cookie.
+ *
+ * WordPress sets this cookie for any submitted post password, right or wrong,
+ * and validates it on each request. A request with this cookie may therefore
+ * receive protected content, so it must never be served from or written to the
+ * shared page cache.
+ *
+ * @return bool
+ */
+function wpo_has_post_password_cookie() {
+	foreach (array_keys($_COOKIE) as $cookie_name) {
+		if (0 === strpos($cookie_name, 'wp-postpass_')) {
+			return true;
+		}
+	}
+	return false;
+}
+endif;
+
 /**
  * Check if all requirements needed to serve the cache are met.
  *
@@ -1026,6 +1054,14 @@ function wpo_can_serve_from_cache() {
 	
 		if (!empty($_COOKIE['wpo_commented_post'])) {
 			$no_cache_because[] = 'The user has commented on a post (comment cookie set)';
+		}
+
+		// Don't serve from or write to the cache once a post password has been
+		// submitted. WordPress sets wp-postpass_* for any submitted password,
+		// right or wrong, and checks it on every request, so the page may
+		// contain protected content that must never reach the shared cache.
+		if (wpo_has_post_password_cookie()) {
+			$no_cache_because[] = 'A post-password cookie was detected (wp-postpass)';
 		}
 	
 		// get cookie exceptions from options.

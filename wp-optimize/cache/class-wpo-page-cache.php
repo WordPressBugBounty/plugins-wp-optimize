@@ -1362,6 +1362,11 @@ EOF;
 		do_action('wpo_preload_url', $homepage_url);
 
 		wpo_delete_files($path, $recursive);
+
+		/**
+		 * Fires after purging the homepage cache
+		 */
+		do_action('wpo_homepage_cache_deleted');
 	}
 
 	/**

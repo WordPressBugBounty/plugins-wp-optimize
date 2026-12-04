@@ -69,7 +69,11 @@ class WP_Optimize_404_Detector {
 		$now = time();
 		$request_timestamp = $now - ($now % 3600);
 
-		$url_data = isset($_SERVER['REQUEST_URI']) ? $this->parse_url(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI']))) : false;
+		// html_entity_decode converts &lt;/&gt; to their raw characters so esc_url_raw
+		// can strip them. Without this, entity-encoded angle brackets survive into the
+		// stored URL and decode to raw characters at display time.
+		$sanitized_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(html_entity_decode(wp_unslash($_SERVER['REQUEST_URI']), ENT_HTML5, 'UTF-8')) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- html_entity_decode runs before esc_url_raw so entity-encoded angle brackets are decoded then stripped
+		$url_data = $sanitized_uri ? $this->parse_url($sanitized_uri) : false;
 
 		if (!$url_data || !isset($url_data['path'])) {
 			return;
@@ -98,7 +102,7 @@ class WP_Optimize_404_Detector {
 		
 		$log_table_name = esc_sql($this->get_table_name());
 
-		$referrer = isset($_SERVER['HTTP_REFERER']) ? esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])) : "";
+		$referrer = isset($_SERVER['HTTP_REFERER']) ? esc_url_raw(html_entity_decode(wp_unslash($_SERVER['HTTP_REFERER']), ENT_HTML5, 'UTF-8')) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- html_entity_decode runs before esc_url_raw so entity-encoded angle brackets are decoded then stripped
 
 		$safe_referrer = '';
 		if ('' !== $referrer) {

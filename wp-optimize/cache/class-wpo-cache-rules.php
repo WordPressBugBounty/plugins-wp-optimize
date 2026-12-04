@@ -50,6 +50,8 @@ class WPO_Cache_Rules {
 		add_action('update_option_page_for_posts', array($this, 'purge_cache_on_blog_page_change'), 10, 2);
 		add_action('update_option_show_avatars', array($this, 'purge_cache_on_avatars_change'), 10, 2);
 
+		add_action('updated_option', array($this, 'purge_cache_on_widget_option_update'), 10, 1);
+
 		add_action('woocommerce_variation_set_stock', array($this, 'purge_product_page'), 10, 1);
 		add_action('woocommerce_product_set_stock', array($this, 'purge_product_page'), 10, 1);
 
@@ -65,7 +67,6 @@ class WPO_Cache_Rules {
 			'wp_update_nav_menu',
 			'customize_save_after',
 			array('wp_ajax_save-widget', 0),
-			array('wp_ajax_update-widget', 0),
 			'autoptimize_action_cachepurged',
 			'upgrader_overwrote_package',
 			'wpo_active_plugin_or_theme_updated',
@@ -76,11 +77,11 @@ class WPO_Cache_Rules {
 		);
 		$purge_on_action = apply_filters('wpo_purge_cache_hooks', $actions);
 		foreach ($purge_on_action as $action) {
-			if (is_array($action)) {
-				add_action($action[0], array($this, 'purge_cache'), $action[1]);
-			} else {
-				add_action($action, array($this, 'purge_cache'));
-			}
+			$hook = is_array($action) ? $action[0] : $action;
+			$priority = is_array($action) ? $action[1] : 10;
+			// wp_ajax_save-widget fires before core checks the request, so it needs the guarded callback.
+			$callback = 'wp_ajax_save-widget' === $hook ? 'purge_cache_on_widget_save' : 'purge_cache';
+			add_action($hook, array($this, $callback), $priority);
 		}
 	}
 
@@ -425,6 +426,38 @@ class WPO_Cache_Rules {
 		if ($old_value !== $value) {
 			$this->purge_cache();
 		}
+	}
+
+	/**
+	 * Purges the cache when a widget is saved on the classic Widgets screen by a user allowed to do so.
+	 *
+	 * @return void
+	 */
+	public function purge_cache_on_widget_save() {
+		if (!current_user_can('edit_theme_options')) {
+			return;
+		}
+		if (!check_ajax_referer('save-sidebar-widgets', 'savewidgets', false)) {
+			return;
+		}
+		$this->purge_cache();
+	}
+
+	/**
+	 * Purges the cache when a widget or the sidebar layout is saved.
+	 *
+	 * Covers the block-based Widgets screen, which saves through the REST API instead of
+	 * wp_ajax_save-widget, and sidebar reordering on the classic screen.
+	 *
+	 * @param string $option The name of the updated option.
+	 *
+	 * @return void
+	 */
+	public function purge_cache_on_widget_option_update($option) {
+		if ('sidebars_widgets' !== $option && 0 !== strpos($option, 'widget_')) {
+			return;
+		}
+		$this->purge_cache();
 	}
 
 	/**
